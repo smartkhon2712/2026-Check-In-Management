@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: checkin-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: checkin
+      POSTGRES_PASSWORD: checkin123
+      POSTGRES_DB: checkin_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/prisma/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U checkin -d checkin_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
