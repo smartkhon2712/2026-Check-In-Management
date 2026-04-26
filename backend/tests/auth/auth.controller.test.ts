@@ -1,10 +1,10 @@
 import assert from "assert";
 import { HttpException } from "@nestjs/common";
-import { AuthController } from "../../src/u1-auth/controllers/auth.controller";
-import { AuthService } from "../../src/u1-auth/services/auth.service";
-import { InMemoryUserLookupRepository } from "../../src/u1-auth/repositories/user-lookup.repository";
-import { InMemoryRefreshSessionRepository } from "../../src/u1-auth/repositories/refresh-session.repository";
-import { PasswordService } from "../../src/u1-auth/services/password.service";
+import { AuthController } from "../../src/auth/controllers/auth.controller";
+import { AuthService } from "../../src/auth/services/auth.service";
+import { InMemoryUserLookupRepository } from "../../src/auth/repositories/user-lookup.repository";
+import { InMemoryRefreshSessionRepository } from "../../src/auth/repositories/refresh-session.repository";
+import { PasswordService } from "../../src/auth/services/password.service";
 import type { Request } from "express";
 
 function mockReq(ip = "127.0.0.1"): Request {

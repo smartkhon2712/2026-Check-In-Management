@@ -1,54 +1,54 @@
-# Unit of Work Story Map
+# Ánh xạ Câu chuyện người dùng vào Unit (Unit of Work Story Map)
 
-## Mapping Rules
+## Quy tắc Ánh xạ (Mapping Rules)
 
-- Each story has one primary owning unit.
-- Supporting dependencies are listed where relevant.
+- Mỗi câu chuyện (Story) có duy nhất một Unit chịu trách nhiệm chính.
+- Các phụ thuộc bổ trợ được liệt kê khi cần thiết.
 
-## U1 Auth
+## U1 Auth & Phiên đăng nhập
 
-- E1-S1 Dang nhap bang username + mat khau
-- E1-S2 Dang nhap bang so dien thoai + mat khau
-- E1-E1 Loi dang nhap do thieu thong tin bat buoc
-- E1-S3 Doi mat khau sau dang nhap
-- Supporting dependency: none (foundation unit for identity and admin access control)
+- `C1-S1` Đăng nhập bằng username + mật khẩu
+- `C1-S2` Đăng nhập bằng số điện thoại + mật khẩu
+- `C1-E1` Lỗi đăng nhập do thiếu thông tin bắt buộc
+- `C1-S3` Đổi mật khẩu sau khi đăng nhập
+- *Phụ thuộc bổ trợ: không có (là unit nền tảng về định danh và bảo mật)*
 
-## U2 Users
+## U2 Quản lý tài khoản nhân viên (Users)
 
-- A1-S1 Tao tai khoan nhan vien
-- A1-S2 Cap nhat thong tin tai khoan
-- A1-S3 Xoa tai khoan nhan vien
-- A1-S4 Reset mat khau nhan vien
-- A1-E1 Loi trung username khi tao moi
-- Supporting dependency: U1 for admin role/permission enforcement and bootstrap admin account
+- `A1-S1` Tạo tài khoản nhân viên
+- `A1-S2` Cập nhật thông tin tài khoản
+- `A1-S3` Xóa tài khoản nhân viên
+- `A1-S4` Đặt lại (Reset) mật khẩu nhân viên
+- `A1-E1` Xử lý lỗi trùng username khi tạo mới
+- *Phụ thuộc bổ trợ: Cần U1 cung cấp cơ chế phân quyền Role Admin và tài khoản Admin mặc định (bootstrap).*
 
-## U3 Attendance Checkin/Checkout
+## U3 Check in/Check out (Attendance Checkin/Checkout)
 
-- E2-S1 Checkin voi GPS va anh bat buoc
-- E2-S2 Checkout voi GPS va anh bat buoc
-- E2-S3 Ho tro nhieu phien checkin/checkout trong ngay
-- E2-E1 Loi khi GPS khong lay duoc
-- E2-E2 Loi khi upload anh that bai
+- `E1-S1` Check in bắt buộc kèm GPS và ảnh bằng chứng
+- `E1-S2` Check out bắt buộc kèm GPS và ảnh bằng chứng
+- `E1-S3` Hỗ trợ nhiều phiên check in/check out trong cùng một ngày
+- `E1-E1` Lỗi khi không lấy được dữ liệu GPS
+- `E1-E2` Lỗi khi tải ảnh (upload) thất bại
 
-## U4 Attendance History
+## U4 Lịch sử cá nhân (Attendance History)
 
-- E3-S1 Xem lich su cham cong theo danh sach
-- E3-S2 Loc lich su theo ngay
-- E3-E1 Empty state khi khong co du lieu
+- `E2-S1` Xem lịch sử chấm công theo danh sách
+- `E2-S2` Lọc lịch sử theo ngày
+- `E2-E1` Hiển thị thông báo khi không có dữ liệu (Empty State)
 
-## U5 Admin Attendance
+## U5 Quản lý chấm công toàn hệ thống (Admin Attendance)
 
-- A2-S1 Xem danh sach cham cong toan bo nhan vien
-- A2-S2 Loc theo nhan vien va khoang ngay
-- A2-S3 Xem anh evidence checkin/checkout
-- A2-S4 Chinh sua gio checkin/checkout
-- A2-E1 Loi cap nhat du lieu khong hop le
-- A3-S1 Future-ready auditability story (Could)
+- `A2-S1` Xem danh sách chấm công toàn bộ nhân viên
+- `A2-S2` Lọc theo nhân viên và khoảng ngày
+- `A2-S3` Xem ảnh bằng chứng của lượt check in/check out
+- `A2-S4` Chỉnh sửa giờ check in/check out
+- `A2-E1` Xử lý lỗi cập nhật dữ liệu không hợp lệ
+- `A3-S1` Kế hoạch tương lai: Nhật ký lưu vết Audit trail (Story mức Could / Chưa làm MVP)
 
-## Coverage Check
+## Kiểm tra Độ bao phủ (Coverage Check)
 
-- Total mapped stories: 20
-- Unmapped stories: 0
-- Overlap requiring coordination:
-  - U3/U4/U5 share attendance data contracts
-  - U1 guards all protected operations in U2-U5
+- Tổng số stories: 20
+- Story chưa được gán: 0
+- Các phần chồng chéo cần phối hợp:
+  - U3/U4/U5 chia sẻ chung mô hình dữ liệu Attendance.
+  - U1 bảo vệ tất cả các truy cập dành cho nghiệp vụ tại U2-U5.

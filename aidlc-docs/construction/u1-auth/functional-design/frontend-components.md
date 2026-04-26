@@ -1,77 +1,77 @@
-# Frontend Components - U1 Auth
+# Thành phần Frontend (Frontend Components) - U1 Auth
 
-## Component Hierarchy
+## Phân cấp Component (Component Hierarchy)
 
-- AuthPageContainer
-  - LoginForm
-    - LoginIdField
-    - PasswordField
-    - SubmitButton
-  - LoginErrorBanner
-- ChangePasswordPage
-  - ChangePasswordForm
-    - CurrentPasswordField
-    - NewPasswordField
-    - ConfirmNewPasswordField
-    - SubmitButton
+- `AuthPageContainer`
+  - `LoginForm`
+    - `LoginIdField`
+    - `PasswordField`
+    - `SubmitButton`
+  - `LoginErrorBanner`
+- `ChangePasswordPage`
+  - `ChangePasswordForm`
+    - `CurrentPasswordField`
+    - `NewPasswordField`
+    - `ConfirmNewPasswordField`
+    - `SubmitButton`
 
-## Component Responsibilities
+## Trách nhiệm của từng Component
 
-## AuthPageContainer
+### AuthPageContainer
 
-- Handle auth page-level state and routing.
-- Redirect authenticated users away from login page.
+- Quản lý trạng thái (state) cấp độ trang và định tuyến (routing) cho phần xác thực.
+- Chuyển hướng người dùng đã xác thực ra khỏi trang đăng nhập (redirect to dashboard/attendance).
 
-## LoginForm
+### LoginForm
 
-- Collect loginId and password.
-- Trigger login API request.
-- Disable submit during pending request.
+- Thu thập `loginId` và `password`.
+- Kích hoạt yêu cầu API đăng nhập.
+- Vô hiệu hóa nút Submit trong khi chờ phản hồi từ API (pending state).
 
-## LoginErrorBanner
+### LoginErrorBanner
 
-- Show generic authentication/validation errors.
+- Hiển thị các thông báo lỗi xác thực hoặc lỗi validation chung chung.
 
-## ChangePasswordForm
+### ChangePasswordForm
 
-- Validate local form constraints (required fields, new != current, confirm match).
-- Trigger change-password API.
+- Kiểm tra (validate) ràng buộc form cục bộ (bắt buộc nhập, mật khẩu mới khác mật khẩu cũ, mật khẩu xác nhận trùng khớp).
+- Kích hoạt API đổi mật khẩu.
 
-## State Model
+## Mô hình Trạng thái (State Model)
 
-- authStatus: idle | submitting | authenticated | error
-- loginFormState:
-  - loginId: string
-  - password: string
-- changePasswordFormState:
-  - currentPassword: string
-  - newPassword: string
-  - confirmNewPassword: string
-- errorState:
-  - code: VALIDATION | AUTH_FAILED | NETWORK
-  - message: string
+- `authStatus`: idle | submitting | authenticated | error
+- `loginFormState`:
+  - `loginId`: string
+  - `password`: string
+- `changePasswordFormState`:
+  - `currentPassword`: string
+  - `newPassword`: string
+  - `confirmNewPassword`: string
+- `errorState`:
+  - `code`: VALIDATION | AUTH_FAILED | NETWORK
+  - `message`: string
 
-## User Interaction Flows
+## Luồng Tương tác của Người dùng (User Interaction Flows)
 
-1. Login flow:
-   - User enters loginId/password -> submit -> pending -> success stores tokens -> navigate dashboard.
-2. Login failure flow:
-   - Submit invalid credentials -> generic error banner -> allow retry.
-3. Change password flow:
-   - Enter current/new/confirm -> local validation -> submit -> success toast and optional re-login.
+1. **Luồng Đăng nhập (Login flow)**:
+   - Người dùng nhập `loginId`/`password` -> Bấm Submit -> Chờ xử lý (pending) -> Thành công, lưu tokens -> Điều hướng đến Dashboard.
+2. **Luồng Lỗi Đăng nhập (Login failure flow)**:
+   - Gửi thông tin không hợp lệ -> Hiện banner lỗi chung chung -> Cho phép nhập lại.
+3. **Luồng Đổi mật khẩu (Change password flow)**:
+   - Nhập thông tin cũ/mới/xác nhận -> Xác thực cục bộ -> Gửi API -> Thông báo thành công (toast) và có thể yêu cầu đăng nhập lại (tùy chọn).
 
-## Form Validation Rules
+## Quy tắc Kiểm tra Form (Form Validation Rules)
 
-- loginId required
-- password required
-- currentPassword required for change-password
-- newPassword required and must meet minimal pattern
-- newPassword must differ from currentPassword
-- confirmNewPassword must equal newPassword
+- `loginId` bắt buộc nhập.
+- `password` bắt buộc nhập.
+- `currentPassword` bắt buộc nhập khi đổi mật khẩu.
+- `newPassword` bắt buộc nhập và phải đáp ứng chuẩn mẫu (pattern) tối thiểu.
+- `newPassword` phải khác với `currentPassword`.
+- `confirmNewPassword` bắt buộc phải trùng khớp với `newPassword`.
 
-## API Integration Points
+## Điểm tích hợp API (API Integration Points)
 
-- POST /auth/login
-- POST /auth/change-password
-- POST /auth/refresh-token
-- POST /auth/logout
+- `POST /auth/login`
+- `POST /auth/change-password`
+- `POST /auth/refresh-token`
+- `POST /auth/logout`

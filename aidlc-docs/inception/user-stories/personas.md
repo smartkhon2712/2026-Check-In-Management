@@ -1,43 +1,44 @@
-# Personas
+# Personas (Chân dung người dùng)
 
-## Persona 1: Nhan vien (Employee)
+## Persona 1: Nhân viên (Employee)
 
-- Muc tieu chinh:
-  - Cham cong dung gio va minh bach
-  - Checkin/checkout nhanh tren dien thoai
-  - Xem lich su de doi soat cong
-- Dac diem:
-  - Su dung smartphone co GPS va camera
-  - Trinh do cong nghe co ban
-  - Lam viec theo ca, co the co nhieu lan vao/ra trong ngay
-- Pain points:
-  - Mat ket noi mang trong luc cham cong
-  - Loi dinh vi/GPS cham
-  - Quen checkout
-- Nhu cau nghiep vu:
-  - Dang nhap bang username hoac so dien thoai
-  - Upload anh bang chung bat buoc cho checkin va checkout
-  - Loc lich su theo ngay
+- **Mục tiêu chính**:
+  - Chấm công đúng giờ và minh bạch.
+  - Check in/check out nhanh chóng trên điện thoại.
+  - Xem lịch sử để đối soát công.
+- **Đặc điểm**:
+  - Sử dụng smartphone có tích hợp GPS và camera.
+  - Trình độ công nghệ cơ bản.
+  - Làm việc theo ca, có thể có nhiều lần vào/ra (check in/check out) trong cùng một ngày.
+- **Điểm đau (Pain points)**:
+  - Mất kết nối mạng trong lúc chấm công.
+  - Lỗi định vị hoặc lấy GPS chậm.
+  - Quên check out.
+- **Nhu cầu nghiệp vụ**:
+  - Đăng nhập bằng username hoặc số điện thoại.
+  - Bắt buộc tải lên ảnh bằng chứng (evidence) cho cả check in và check out.
+  - Lọc lịch sử chấm công theo ngày.
 
-## Persona 2: Quan tri vien (Admin)
+## Persona 2: Quản trị viên (Admin)
 
-- Muc tieu chinh:
-  - Quan ly nhan su va du lieu cham cong tap trung
-  - Xu ly sai lech du lieu nhanh
-  - Theo doi bang chung anh cho tung ban ghi
-- Dac diem:
-  - Lam viec tren web dashboard
-  - Phu trach van hanh va kiem soat du lieu
-- Pain points:
-  - Du lieu cham cong co the khong dong bo do loi mang/nguoi dung
-  - Can thao tac sua de chot cong nhanh
-- Nhu cau nghiep vu:
-  - CRUD tai khoan nhan vien
-  - Xem/loc danh sach cham cong toan he thong
-  - Chinh sua thoi diem checkin/checkout
+- **Mục tiêu chính**:
+  - Quản lý nhân sự và dữ liệu chấm công tập trung.
+  - Xử lý các sai lệch dữ liệu một cách nhanh chóng.
+  - Theo dõi ảnh bằng chứng cho từng bản ghi chấm công.
+- **Đặc điểm**:
+  - Làm việc chủ yếu trên web dashboard.
+  - Phụ trách vận hành và kiểm soát dữ liệu của hệ thống.
+- **Điểm đau (Pain points)**:
+  - Dữ liệu chấm công có thể không đồng bộ do lỗi mạng hoặc người dùng quên thao tác.
+  - Cần thao tác chỉnh sửa linh hoạt để chốt công nhanh chóng.
+- **Nhu cầu nghiệp vụ**:
+  - Thao tác CRUD (Tạo, Đọc, Cập nhật, Xóa) tài khoản nhân viên.
+  - Xem và lọc danh sách chấm công của toàn hệ thống.
+  - Chỉnh sửa thời điểm check in/check out khi cần thiết.
 
-## Persona-Story Mapping Nguyen Tac
+## Nguyên tắc ánh xạ Persona-Story (Persona-Story Mapping)
 
-- Employee se gan voi nhom story E-\*.
-- Admin se gan voi nhom story A-\*.
-- Story chung he thong (neu co) phai chi ro persona huong loi chinh.
+- Nhóm tính năng dùng chung (Common) sẽ gắn với tiền tố `C-*` (Ví dụ: `C1-S1`).
+- Tính năng của Quản trị viên (Admin) sẽ gắn với tiền tố `A-*` (Ví dụ: `A1-S1`).
+- Tính năng của Nhân viên (Employee) sẽ gắn với tiền tố `E-*` (Ví dụ: `E1-S1`).
+- Trong mỗi story, phải ghi rõ Persona (Admin, Employee hoặc cả hai) được hưởng lợi trực tiếp từ chức năng đó.

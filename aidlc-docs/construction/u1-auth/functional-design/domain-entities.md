@@ -1,48 +1,50 @@
-# Domain Entities - U1 Auth
+# Thực thể Domain (Domain Entities) - U1 Auth
 
-## Entities
+## Các thực thể chính (Entities)
 
-## UserAccount
+### UserAccount
 
-- Purpose: Dai dien tai khoan xac thuc cua nguoi dung.
-- Attributes:
-  - id: string
-  - username: string (unique)
-  - phone: string
-  - passwordHash: string
-  - role: admin | employee
-  - status: active | locked (future-ready)
-- Invariants:
-  - It nhat mot login identifier hop le (username hoac phone) phai ton tai.
-  - passwordHash khong duoc rong.
+- **Mục đích**: Đại diện cho tài khoản xác thực của người dùng.
+- **Thuộc tính**:
+  - `id`: string
+  - `username`: string (duy nhất)
+  - `phone`: string
+  - `passwordHash`: string
+  - `role`: admin | employee
+  - `status`: active | locked (chuẩn bị cho tương lai)
+- **Ràng buộc (Invariants)**:
+  - Phải có ít nhất một định danh hợp lệ (`username` hoặc `phone`).
+  - `passwordHash` không được rỗng.
 
-## AuthSession
+### AuthSession
 
-- Purpose: Dai dien trang thai phien dang nhap logic cua user.
-- Attributes:
-  - userId: string
-  - issuedAt: datetime
-  - accessTokenExpiry: datetime
-  - refreshTokenExpiry: datetime
-  - refreshTokenId: string
-- Invariants:
-  - accessTokenExpiry < refreshTokenExpiry
-  - refreshTokenId phai la duy nhat trong vong doi token
+- **Mục đích**: Đại diện cho trạng thái phiên đăng nhập logic của người dùng.
+- **Thuộc tính**:
+  - `userId`: string
+  - `issuedAt`: datetime
+  - `accessTokenExpiry`: datetime
+  - `refreshTokenExpiry`: datetime
+  - `refreshTokenId`: string
+- **Ràng buộc (Invariants)**:
+  - `accessTokenExpiry` < `refreshTokenExpiry`.
+  - `refreshTokenId` phải là duy nhất trong suốt vòng đời của token.
 
-## PasswordCredential (Value Object)
+## Các Value Object
 
-- Purpose: Bieu dien cap mat khau cu/moi trong doi mat khau.
-- Attributes:
-  - currentPassword: string
-  - newPassword: string
-- Invariants:
-  - newPassword phai dat policy toi thieu (do dai, khong trung current)
+### PasswordCredential
 
-## LoginIdentifier (Value Object)
+- **Mục đích**: Biểu diễn cặp mật khẩu cũ/mới trong luồng đổi mật khẩu.
+- **Thuộc tính**:
+  - `currentPassword`: string
+  - `newPassword`: string
+- **Ràng buộc (Invariants)**:
+  - `newPassword` phải đáp ứng chính sách tối thiểu (ví dụ: độ dài) và không trùng lặp với `currentPassword`.
 
-- Purpose: Chuan hoa loginId dung cho username hoac phone.
-- Attributes:
-  - type: username | phone
-  - value: string
-- Invariants:
-  - value phai hop le theo type sau khi normalize.
+### LoginIdentifier
+
+- **Mục đích**: Chuẩn hóa thông tin `loginId` dùng cho `username` hoặc `phone`.
+- **Thuộc tính**:
+  - `type`: username | phone
+  - `value`: string
+- **Ràng buộc (Invariants)**:
+  - `value` phải là một giá trị hợp lệ tương ứng với `type` sau khi đã được chuẩn hóa (normalize).

@@ -1,5 +1,5 @@
 import assert from "assert";
-import { InMemoryRefreshSessionRepository } from "../../src/u1-auth/repositories/refresh-session.repository";
+import { InMemoryRefreshSessionRepository } from "../../src/auth/repositories/refresh-session.repository";
 
 (async () => {
   const repo = new InMemoryRefreshSessionRepository();

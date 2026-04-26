@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String           @id @default(uuid())
+  username     String           @unique
+  phone        String           @unique
+  passwordHash String
+  role         String           @default("USER")
+  sessions     RefreshSession[]
+
+  @@map("users")
+}
+
+model RefreshSession {
+  id        String   @id @db.VarChar(64)
+  userId    String   @map("user_id") @db.VarChar(64)
+  expiresAt DateTime @map("expires_at") @db.Timestamp()
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp()
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId], name: "idx_refresh_sessions_user_id")
+  @@map("refresh_sessions")
+}

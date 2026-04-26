@@ -17,8 +17,8 @@ export class AuthService {
   constructor(
     private readonly users: UserLookupRepository,
     private readonly refreshSessions: RefreshSessionRepository,
-    private readonly passwordService = new PasswordService(),
-    private readonly tokenService = new TokenService(),
+    private readonly passwordService: PasswordService,
+    private readonly tokenService: TokenService,
   ) {}
 
   async login(
@@ -31,12 +31,12 @@ export class AuthService {
     const user = await this.users.findByLoginId(input.loginId);
     if (
       !user ||
-      !this.passwordService.verifyPassword(input.password, user.passwordHash)
+      !(await this.passwordService.verifyPassword(input.password, user.passwordHash))
     ) {
       throw new AuthenticationError();
     }
 
-    const pair = this.tokenService.createTokenPair(user.id, user.role);
+    const pair = await this.tokenService.createTokenPair(user.id, user.username, user.role);
     await this.refreshSessions.createSession({
       userId: user.id,
       tokenId: pair.refreshTokenId,
@@ -67,10 +67,10 @@ export class AuthService {
       throw new AuthenticationError("User not found.");
     }
     if (
-      !this.passwordService.verifyPassword(
+      !(await this.passwordService.verifyPassword(
         input.currentPassword,
         found.passwordHash,
-      )
+      ))
     ) {
       throw new AuthenticationError("Current password is invalid.");
     }
@@ -79,7 +79,7 @@ export class AuthService {
       input.newPassword,
       input.currentPassword,
     );
-    const nextHash = this.passwordService.hashPassword(input.newPassword);
+    const nextHash = await this.passwordService.hashPassword(input.newPassword);
     await this.users.updatePasswordHash(found.id, nextHash);
 
     return { success: true, message: "Password updated." };
@@ -92,7 +92,7 @@ export class AuthService {
       throw new ValidationError("refreshToken is required.");
     }
 
-    const payload = this.tokenService.parseRefreshToken(input.refreshToken);
+    const payload = await this.tokenService.parseRefreshToken(input.refreshToken);
     if (!payload) {
       throw new AuthenticationError("Refresh token is invalid.");
     }
@@ -104,8 +104,9 @@ export class AuthService {
       throw new AuthenticationError("Refresh token is expired or revoked.");
     }
 
-    const next = this.tokenService.createTokenPair(
+    const next = await this.tokenService.createTokenPair(
       payload.userId,
+      payload.username,
       payload.role,
     );
     await this.refreshSessions.rotateSession(payload.tokenId, {
@@ -126,7 +127,7 @@ export class AuthService {
   async logout(
     input: LogoutRequestDto | undefined,
   ): Promise<OperationResultDto> {
-    const payload = this.tokenService.parseRefreshToken(
+    const payload = await this.tokenService.parseRefreshToken(
       input?.refreshToken ?? "",
     );
     if (payload) {

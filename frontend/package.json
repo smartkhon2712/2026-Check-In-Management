@@ -1,5 +1,5 @@
 {
-  "name": "u1-auth-frontend",
+  "name": "frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,10 +9,11 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test:u1-auth": "tsx ./tests/u1-auth/login-form.test.tsx && tsx ./tests/u1-auth/change-password-form.test.tsx"
+    "test:auth": "tsx ./tests/auth/login-form.test.tsx && tsx ./tests/auth/change-password-form.test.tsx"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
+    "@swc/helpers": "^0.5.21",
     "axios": "^1.15.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",

@@ -26,7 +26,7 @@ yarn
 
 ## 3. Database PostgreSQL bang Docker
 
-Du an cung cap san file `docker-compose.yml` o thu muc goc. Migration SQL nam tai `backend/prisma/migrations/` se duoc tu dong chay khi container khoi dong lan dau.
+Du an cung cap san file `docker-compose.yml` o thu muc goc.
 
 ### Khoi dong PostgreSQL
 
@@ -47,7 +47,7 @@ Container se o trang thai `healthy` khi PostgreSQL da san sang nhan ket noi.
 Copy file mau va dien cac bien bi thieu:
 
 ```powershell
-cp backend/.env.u1-auth.example backend/.env
+cp backend/.env.example backend/.env
 ```
 
 Them vao `backend/.env`:
@@ -71,8 +71,16 @@ docker compose down -v
 
 ## 4. Chay backend
 
+Truoc khi chay backend, ban can chay migration de tao bang trong database:
+
 ```powershell
 cd backend
+npx prisma migrate deploy
+```
+
+Sau do khoi dong server:
+
+```powershell
 yarn dev
 # Server chay tren http://localhost:4000
 ```
@@ -85,7 +93,7 @@ $env:PORT=4001; yarn dev
 
 ## 5. Seed tai khoan admin mac dinh
 
-Backend U1 auth hien tai su dung in-memory repository va tu dong seed 2 tai khoan khi khoi dong:
+Backend auth hien tai tu dong seed 2 tai khoan khi khoi dong:
 
 - Admin:
   - username: `admin`
@@ -95,21 +103,6 @@ Backend U1 auth hien tai su dung in-memory repository va tu dong seed 2 tai khoa
   - username: `employee1`
   - phone: `0900000002`
   - password: `Employee@123`
-
-Co the tuy chinh thong tin seed qua bien moi truong trong `backend/.env`:
-
-```env
-AUTH_SEED_ADMIN_ID=user-001
-AUTH_SEED_ADMIN_USERNAME=admin
-AUTH_SEED_ADMIN_PHONE=0900000001
-AUTH_SEED_ADMIN_PASSWORD=Admin@123
-AUTH_SEED_EMPLOYEE_ID=user-002
-AUTH_SEED_EMPLOYEE_USERNAME=employee1
-AUTH_SEED_EMPLOYEE_PHONE=0900000002
-AUTH_SEED_EMPLOYEE_PASSWORD=Employee@123
-```
-
-Neu ban thay doi bien moi truong, hay restart backend de ap dung.
 
 ## 6. Chay frontend
 

@@ -1,62 +1,62 @@
-# Component Methods
+# Phương thức của Component (Component Methods)
 
-## Method Signature Conventions
+## Quy ước Chữ ký Phương thức (Method Signature Conventions)
 
-- DTO-first contracts cho request/response.
-- Return model-level response DTOs, khong expose persistence internals.
+- Hợp đồng DTO-first cho mọi request/response.
+- Trả về DTO ở mức model (model-level response DTOs), không để lộ cấu trúc lưu trữ nội bộ (persistence internals).
 
-## Auth Module
+## Module Auth (Auth Module)
 
-- login(input: LoginRequestDto): TokenPairResponseDto
-- changePassword(userId: string, input: ChangePasswordRequestDto): OperationResultDto
-- refreshToken(input: RefreshTokenRequestDto): TokenPairResponseDto
-- logout(userId: string, input: LogoutRequestDto): OperationResultDto
+- `login(input: LoginRequestDto): TokenPairResponseDto`
+- `changePassword(userId: string, input: ChangePasswordRequestDto): OperationResultDto`
+- `refreshToken(input: RefreshTokenRequestDto): TokenPairResponseDto`
+- `logout(userId: string, input: LogoutRequestDto): OperationResultDto`
 
-## Users Module
+## Module Quản lý Người dùng (Users Module)
 
-- createUser(input: CreateUserRequestDto): UserResponseDto
-- updateUser(userId: string, input: UpdateUserRequestDto): UserResponseDto
-- deleteUser(userId: string): OperationResultDto
-- resetPassword(userId: string, input: ResetPasswordRequestDto): OperationResultDto
-- getUserById(userId: string): UserResponseDto
-- findByLoginId(loginId: string): UserAuthViewDto
+- `createUser(input: CreateUserRequestDto): UserResponseDto`
+- `updateUser(userId: string, input: UpdateUserRequestDto): UserResponseDto`
+- `deleteUser(userId: string): OperationResultDto`
+- `resetPassword(userId: string, input: ResetPasswordRequestDto): OperationResultDto`
+- `getUserById(userId: string): UserResponseDto`
+- `findByLoginId(loginId: string): UserAuthViewDto`
 
-## Attendance Module
+## Module Chấm công (Attendance Module)
 
-- checkin(userId: string, input: CheckinRequestDto, file: EvidenceFileDto): AttendanceSessionResponseDto
-- checkout(userId: string, input: CheckoutRequestDto, file: EvidenceFileDto): AttendanceSessionResponseDto
-- getHistory(userId: string, query: AttendanceHistoryQueryDto): AttendanceHistoryPageDto
-- getActiveSession(userId: string): AttendanceSessionResponseDto | null
+- `checkin(userId: string, input: CheckinRequestDto, file: EvidenceFileDto): AttendanceSessionResponseDto`
+- `checkout(userId: string, input: CheckoutRequestDto, file: EvidenceFileDto): AttendanceSessionResponseDto`
+- `getHistory(userId: string, query: AttendanceHistoryQueryDto): AttendanceHistoryPageDto`
+- `getActiveSession(userId: string): AttendanceSessionResponseDto | null`
 
-## Admin Attendance Module
+## Module Quản lý Chấm công của Admin (Admin Attendance Module)
 
-- getAttendance(query: AdminAttendanceQueryDto): AdminAttendancePageDto
-- updateAttendance(attendanceId: string, input: UpdateAttendanceRequestDto): AttendanceSessionResponseDto
-- getAttendanceDetail(attendanceId: string): AttendanceSessionResponseDto
+- `getAttendance(query: AdminAttendanceQueryDto): AdminAttendancePageDto`
+- `updateAttendance(attendanceId: string, input: UpdateAttendanceRequestDto): AttendanceSessionResponseDto`
+- `getAttendanceDetail(attendanceId: string): AttendanceSessionResponseDto`
 
-## Storage Component
+## Component Lưu trữ File (Storage Component)
 
-- saveEvidence(input: SaveEvidenceRequestDto): SaveEvidenceResponseDto
-- deleteEvidence(path: string): OperationResultDto
-- getEvidenceRef(path: string): EvidenceReferenceDto
+- `saveEvidence(input: SaveEvidenceRequestDto): SaveEvidenceResponseDto`
+- `deleteEvidence(path: string): OperationResultDto`
+- `getEvidenceRef(path: string): EvidenceReferenceDto`
 
-## Persistence Component
+## Component Dữ liệu (Persistence Component)
 
-- users.create(data: UserCreatePersistenceDto): UserPersistenceDto
-- users.update(userId: string, data: UserUpdatePersistenceDto): UserPersistenceDto
-- users.delete(userId: string): void
-- users.findById(userId: string): UserPersistenceDto | null
-- users.findByLoginId(loginId: string): UserPersistenceDto | null
-- attendance.createCheckin(data: AttendanceCheckinPersistenceDto): AttendancePersistenceDto
-- attendance.completeCheckout(attendanceId: string, data: AttendanceCheckoutPersistenceDto): AttendancePersistenceDto
-- attendance.findActiveByUser(userId: string): AttendancePersistenceDto | null
-- attendance.findByUser(query: UserAttendanceQueryPersistenceDto): AttendancePersistenceDto[]
-- attendance.findForAdmin(query: AdminAttendanceQueryPersistenceDto): AttendancePersistenceDto[]
+- `users.create(data: UserCreatePersistenceDto): UserPersistenceDto`
+- `users.update(userId: string, data: UserUpdatePersistenceDto): UserPersistenceDto`
+- `users.delete(userId: string): void`
+- `users.findById(userId: string): UserPersistenceDto | null`
+- `users.findByLoginId(loginId: string): UserPersistenceDto | null`
+- `attendance.createCheckin(data: AttendanceCheckinPersistenceDto): AttendancePersistenceDto`
+- `attendance.completeCheckout(attendanceId: string, data: AttendanceCheckoutPersistenceDto): AttendancePersistenceDto`
+- `attendance.findActiveByUser(userId: string): AttendancePersistenceDto | null`
+- `attendance.findByUser(query: UserAttendanceQueryPersistenceDto): AttendancePersistenceDto[]`
+- `attendance.findForAdmin(query: AdminAttendanceQueryPersistenceDto): AttendancePersistenceDto[]`
 
-## Audit Port (Future-ready)
+## Cổng Audit - Sẵn sàng cho tương lai (Audit Port)
 
-- recordAttendanceEdit(input: AttendanceEditAuditDto): OperationResultDto
+- `recordAttendanceEdit(input: AttendanceEditAuditDto): OperationResultDto`
 
-## Note
+## Ghi chú
 
-- Detailed business rules and branching logic will be elaborated in Functional Design stage.
+- Chi tiết các quy tắc nghiệp vụ và logic phân nhánh sẽ được mô tả sâu hơn ở bước Functional Design.

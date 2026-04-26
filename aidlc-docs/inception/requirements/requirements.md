@@ -1,104 +1,125 @@
-# Requirements Document
+# Tài liệu Yêu cầu (Requirements Document)
 
-## Intent Analysis Summary
+## Tóm tắt Phân tích Yêu cầu
 
-- User request: Using AI-DLC, hay implement theo steering
-- Request type: New Project
-- Scope estimate: System-wide (frontend + backend + database)
-- Complexity estimate: Moderate to Complex
-- Requirements depth: Standard
+- Yêu cầu từ người dùng: Sử dụng AI-DLC, hãy implement theo steering
+- Loại dự án: Dự án mới (New Project)
+- Phạm vi ước tính: Toàn bộ hệ thống (frontend + backend + database)
+- Độ phức tạp ước tính: Trung bình đến Phức tạp
+- Mức độ chi tiết yêu cầu: Tiêu chuẩn
 
-## Project Context
+## Ngữ cảnh Dự án
 
-The system is an attendance management web application with 2 main roles:
+Hệ thống là một ứng dụng web quản lý chấm công với 2 vai trò chính:
 
-- Employee: login, checkin/checkout with GPS and evidence image, attendance history
-- Admin: manage users, manage attendance records, and system oversight
+- Nhân viên (Employee): Đăng nhập, check in/check out với GPS và ảnh bằng chứng (evidence), xem lịch sử chấm công của bản thân.
+- Quản trị viên (Admin): Quản lý người dùng, quản lý dữ liệu chấm công và giám sát hệ thống.
 
-## Confirmed Functional Requirements
+## Yêu cầu Chức năng đã Xác nhận (Functional Requirements)
 
-### FR-01 Authentication
+### FR-01 Xác thực (Authentication)
 
-- The system must support login using username or phone number with password.
-- The system must support change password.
-- The system must implement JWT access token and refresh token flow.
-- The system must provide a default seeded admin account at database initialization.
+- Hệ thống phải hỗ trợ đăng nhập bằng số điện thoại hoặc username cùng với mật khẩu (chỉ cần nhập 1 trong 2).
+- Hệ thống phải hỗ trợ chức năng đổi mật khẩu.
+- Mật khẩu phải được mã hóa (hash bằng bcrypt) trước khi lưu trữ vào cơ sở dữ liệu.
+- Hệ thống phải implement luồng JWT access token và refresh token.
+- Hệ thống phải cung cấp một tài khoản admin mặc định khi khởi tạo cơ sở dữ liệu (seed data).
 
-### FR-02 User and Role Management
+### FR-02 Quản lý Người dùng và Vai trò
 
-- The system must support 2 roles: admin and employee.
-- Admin must be able to create, update, delete user accounts.
-- Admin must be able to reset user passwords.
+- Hệ thống phải hỗ trợ 2 vai trò: `admin` và `employee`.
+- Admin có quyền tạo mới, cập nhật, xóa tài khoản người dùng.
+- Admin có quyền reset mật khẩu của người dùng.
 
-### FR-03 Attendance Capture
+### FR-03 Chấm công (Attendance Capture)
 
-- The system must support multiple checkin/checkout sessions per employee per day.
-- Checkin and checkout actions must store timestamp and GPS coordinates.
-- Geofence is not enforced; GPS is stored for records only.
-- Evidence image is required for both checkin and checkout.
+- Hệ thống phải cho phép nhiều lần check in/check out trong cùng 1 ngày (hỗ trợ ca/kíp).
+- Hành động check in và check out phải lưu lại thời gian và tọa độ GPS (lat, long).
+- Không bắt buộc chặn thao tác dựa trên geofence (bán kính vị trí); GPS chỉ được lưu lại để làm hồ sơ.
+- Bắt buộc phải có ảnh bằng chứng (evidence image) cho cả check in và check out.
 
-### FR-04 Attendance History and Query
+### FR-04 Lịch sử Chấm công và Truy vấn
 
-- Employee must be able to view own attendance history and filter by date.
-- Admin must be able to view all attendance records.
-- Admin must be able to filter attendance by employee and date range.
-- Admin must be able to view evidence images linked to attendance events.
+- Nhân viên được phép xem lịch sử chấm công của chính mình và có thể lọc (filter) theo ngày.
+- Admin được phép xem toàn bộ dữ liệu check in/check out của tất cả nhân viên.
+- Admin có thể lọc dữ liệu chấm công theo nhân viên và khoảng thời gian (từ ngày - đến ngày).
+- Admin có thể xem ảnh bằng chứng liên kết với các lượt chấm công.
 
-### FR-05 Attendance Adjustment
+### FR-05 Chỉnh sửa Chấm công
 
-- Admin is allowed to edit checkin/checkout date-time information.
-- Current decision allows unrestricted admin edits (no mandatory audit trail in this iteration).
+- Admin được phép chỉnh sửa thông tin ngày giờ check in/check out.
+- Quyết định hiện tại cho phép admin chỉnh sửa không giới hạn (không bắt buộc lưu audit trail trong giai đoạn MVP này).
 
-### FR-06 Storage Behavior
+### FR-06 Lưu trữ Hình ảnh
 
-- During MVP, evidence images are stored locally in development and production.
-- S3 integration is deferred to a later stage.
+- Trong giai đoạn MVP, ảnh bằng chứng được lưu trữ local cho cả môi trường development và production.
+- Việc tích hợp AWS S3 được hoãn lại cho các giai đoạn sau.
 
-## Confirmed Non-Functional Requirements
+## Yêu cầu Phi chức năng đã Xác nhận (Non-Functional Requirements)
 
-### NFR-01 Performance
+### NFR-01 Hiệu năng
 
-- MVP target: support up to 200 concurrent users with stability priority.
+- Mục tiêu MVP: Hỗ trợ tối đa 200 người dùng đồng thời, ưu tiên sự ổn định.
 
-### NFR-02 Timezone and Date Handling
+### NFR-02 Xử lý Múi giờ và Ngày tháng
 
-- System timezone is fixed to Asia/Ho_Chi_Minh.
-- Date-time processing and display are standardized to this timezone in MVP.
+- Múi giờ của hệ thống được cố định là `Asia/Ho_Chi_Minh`.
+- Quá trình xử lý và hiển thị ngày giờ phải được chuẩn hóa theo múi giờ này trong giai đoạn MVP.
 
-### NFR-03 Test Strategy
+### NFR-03 Chiến lược Kiểm thử (Testing)
 
-- Priority is backend unit tests for core logic.
-- Integration tests and frontend automated tests are out of initial required scope.
+- Ưu tiên viết unit test cho các logic cốt lõi ở backend.
+- Integration test và automated test cho frontend nằm ngoài phạm vi yêu cầu ban đầu.
 
-### NFR-04 Security Baseline Scope
+### NFR-04 Phạm vi Bảo mật Cơ bản (Security Baseline)
 
-- Security Baseline extension is opted out for this project at current stage.
-- Security practices should still follow framework defaults, but extension rules are not blocking constraints.
+- Bỏ qua (opt-out) các quy tắc mở rộng về Security Baseline cho dự án này ở giai đoạn hiện tại.
+- Các thực hành bảo mật vẫn nên tuân theo mặc định của framework, nhưng các quy tắc mở rộng không phải là điều kiện bắt buộc (blocking constraints).
 
-### NFR-05 Property-Based Testing Scope
+### NFR-05 Phạm vi Kiểm thử Dựa trên Thuộc tính (Property-Based Testing)
 
-- Property-Based Testing extension is opted out for this project at current stage.
+- Bỏ qua (opt-out) các quy tắc mở rộng về Property-Based Testing cho dự án này ở giai đoạn hiện tại.
 
-## API and Architecture Direction (From Steering + Confirmed Answers)
+## Mô hình Dữ liệu Chính (Core Data Model)
 
-- Frontend: Next.js App Router + TypeScript.
-- Backend: NestJS + Prisma + PostgreSQL.
-- Architecture target: frontend and backend split, deployed separately.
-- Core API domains:
-  - Auth: login, change-password, refresh-token, logout
-  - Users: CRUD for admin
-  - Attendance: checkin, checkout, history
-  - Admin Attendance: query and update records
+Dựa trên thiết kế ERD từ tài liệu steering, hệ thống cần quản lý 2 thực thể chính:
 
-## Out of Scope for This Iteration
+- **Users (Người dùng)**:
+  - Các trường thông tin: `id`, `username` (duy nhất), `phone`, `password` (đã được hash), `name`, `role` (`admin` hoặc `employee`), `created_at`.
+- **Attendance (Chấm công)**:
+  - Các trường thông tin: `id`, `user_id` (khóa ngoại liên kết với Users), `checkin_time`, `checkout_time`, `checkin_lat`, `checkin_lng`, `checkout_lat`, `checkout_lng`, `checkin_image_url`, `checkout_image_url`, `created_at`.
+  - Một `User` có thể có nhiều `Attendance` (Quan hệ 1-N).
 
-- Mandatory geofence enforcement.
-- S3 as mandatory storage in MVP.
-- Property-based testing rollout.
-- Security extension mandatory gates.
+## Kiến trúc và Công nghệ (API and Architecture Direction)
 
-## Risks and Follow-Up Notes
+- **Frontend**: Next.js (App Router), React, TypeScript.
+  - Thư viện/Công cụ: Tailwind CSS, Shadcn/UI, React Hook Form, Zod, Axios, Zustand.
+- **Backend**: NestJS, TypeScript.
+  - Thư viện/Công cụ: JWT, bcrypt, multer, class-validator.
+- **Database & ORM**: PostgreSQL, Prisma ORM.
+- **Mô hình Kiến trúc & Deployment**:
+  - Tách biệt frontend và backend.
+  - Frontend và Backend deploy trên AWS EC2.
+  - Database sử dụng Docker cho local/dev và AWS RDS cho production.
+- **CI/CD & Docker**: Sử dụng GitHub Actions pipeline (Test -> Build -> Docker -> Registry). Frontend và Backend đều được build thành Docker image.
+- **Các domain API cốt lõi**:
+  - `Auth`: login, change-password, refresh-token, logout.
+  - `Users`: CRUD dành cho admin.
+  - `Attendance`: checkin, checkout, history.
+  - `Admin Attendance`: truy vấn và cập nhật bản ghi chấm công.
+- **Cấu hình Biến môi trường (Environment Variables)**:
+  - Frontend: `API_BASE_URL`
+  - Backend: `DB_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `JWT_REFRESH_EXPIRES_IN`. (Các cấu hình AWS S3 tạm hoãn trong MVP).
 
-- Allowing unrestricted admin edits without audit trail can impact data traceability and compliance.
-- Local image storage in production MVP introduces scalability and backup risk; a migration path to object storage should be planned.
-- Multi-session attendance per day requires careful validation rules to avoid inconsistent checkin/checkout pairing.
+## Ngoài Phạm vi (Out of Scope) cho Giai đoạn này
+
+- Bắt buộc giới hạn chấm công theo geofence.
+- Bắt buộc sử dụng AWS S3 làm nơi lưu trữ ảnh trong MVP.
+- Áp dụng Property-based testing.
+- Bắt buộc vượt qua các bài kiểm tra bảo mật nghiêm ngặt (Security extension mandatory gates).
+
+## Rủi ro và Lưu ý Tiếp theo
+
+- Việc cho phép admin chỉnh sửa dữ liệu chấm công không giới hạn mà không có audit trail có thể làm giảm khả năng truy xuất nguồn gốc dữ liệu và tính tuân thủ.
+- Việc lưu trữ ảnh local trên môi trường production MVP mang lại rủi ro về khả năng mở rộng và sao lưu; cần lên kế hoạch chuyển đổi sang object storage (như S3) trong tương lai.
+- Việc cho phép nhiều phiên chấm công (multi-session) trong một ngày đòi hỏi các quy tắc xác thực cẩn thận để tránh việc bắt cặp check in/check out không nhất quán.

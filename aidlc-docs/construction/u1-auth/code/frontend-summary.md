@@ -1,23 +1,23 @@
-# Frontend Summary - u1-auth
+# Tóm tắt Frontend (Frontend Summary) - u1-auth
 
-Implemented components:
+Các component đã triển khai:
 
-- LoginForm
-- LoginErrorBanner
-- ChangePasswordForm
+- `LoginForm` (Biểu mẫu đăng nhập)
+- `LoginErrorBanner` (Biểu ngữ lỗi đăng nhập)
+- `ChangePasswordForm` (Biểu mẫu đổi mật khẩu)
 
-Implemented service/hook:
+Các service/hook đã triển khai:
 
-- authApi service wrapper for auth endpoints
-- useAuth hook for login flow and local token storage
+- Trình bọc dịch vụ `authApi` cho các điểm cuối xác thực (auth endpoints)
+- Hook `useAuth` xử lý luồng đăng nhập và lưu trữ token cục bộ (local token storage)
 
-Automation-friendly selectors:
+Các selector thân thiện với kiểm thử tự động (Automation-friendly selectors):
 
-- data-testid added to all interactive elements
-  - login-form-submit-button
-  - login-form-loginid-input
-  - login-form-password-input
-  - change-password-form-submit-button
-  - change-password-form-current-input
-  - change-password-form-new-input
-  - change-password-form-confirm-input
+- Thuộc tính `data-testid` đã được thêm vào tất cả các phần tử tương tác:
+  - `login-form-submit-button`
+  - `login-form-loginid-input`
+  - `login-form-password-input`
+  - `change-password-form-submit-button`
+  - `change-password-form-current-input`
+  - `change-password-form-new-input`
+  - `change-password-form-confirm-input`

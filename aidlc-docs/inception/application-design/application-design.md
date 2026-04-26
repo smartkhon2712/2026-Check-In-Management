@@ -1,28 +1,28 @@
-# Application Design Summary
+# Tóm tắt Thiết kế Ứng dụng (Application Design Summary)
 
-## Design Decisions Used (approved by user bypass)
+## Quyết định Thiết kế (Design Decisions Used)
 
-- Application Design questions were bypassed by explicit user instruction to continue to Units Planning/Units Generation.
-- Applied default design choices aligned with requirements and stories:
-  - Backend decomposition: Hybrid domain-first modules
-  - Frontend boundary: Hybrid shared base + role-specific containers
-  - API contracts: DTO-first
-  - Attendance orchestration: UseCase-oriented services
-  - Evidence storage: StorageService abstraction over local storage
-  - Inter-component communication: synchronous REST/service calls
-  - Future-ready auditability: keep audit port interface only
-  - Units strategy seed: 5 units (Auth, Users, Checkin/Checkout, History, Admin Attendance)
+- Quá trình lên kế hoạch chi tiết Thiết kế Ứng dụng đã được bỏ qua theo yêu cầu của người dùng để chuyển thẳng đến khâu Units Planning/Units Generation.
+- Đã áp dụng các lựa chọn thiết kế mặc định phù hợp với Requirements và User Stories:
+  - Phân rã Backend: Mô hình Hybrid domain-first module.
+  - Phân rã Frontend: Mô hình Hybrid base chia sẻ + container theo từng vai trò (role-specific).
+  - Giao ước API (API contracts): Ưu tiên sử dụng DTO (DTO-first).
+  - Điều phối luồng chấm công: Các Service hướng UseCase.
+  - Lưu trữ ảnh bằng chứng: Trừu tượng hóa qua `StorageService` với Local Storage cho MVP.
+  - Giao tiếp giữa các component: Gọi đồng bộ qua REST/Service (synchronous calls).
+  - Khả năng Audit (sẵn sàng cho tương lai): Chỉ định nghĩa interface dưới dạng Audit port (Extension).
+  - Chiến lược chia nhỏ Unit: Bao gồm 5 unit (Auth, Users, Checkin/Checkout, History, Admin Attendance).
 
-## Artifacts Index
+## Danh mục Tài liệu (Artifacts Index)
 
-- components.md: component responsibilities and interfaces
-- component-methods.md: method signatures and I/O contracts
-- services.md: service orchestration design
-- component-dependency.md: dependencies and communication patterns
+- `components.md`: Trách nhiệm của các component và interfaces.
+- `component-methods.md`: Chữ ký phương thức và giao ước I/O (I/O contracts).
+- `services.md`: Thiết kế điều phối lớp dịch vụ (Service orchestration).
+- `component-dependency.md`: Mô hình phụ thuộc và giao tiếp.
 
-## Consistency Validation
+## Xác thực Tính nhất quán (Consistency Validation)
 
-- All required functional domains from requirements are mapped to components.
-- User stories are covered by service boundaries.
-- Future auditability from A3-S1 is represented as optional extension port.
-- Design keeps MVP scope while preserving migration path for storage and audit.
+- Tất cả các nghiệp vụ chức năng bắt buộc từ requirements đều đã được ánh xạ vào components.
+- Toàn bộ User Stories đã được bao phủ bởi ranh giới các dịch vụ (service boundaries).
+- Tính năng Audit trong tương lai (từ A3-S1) đã được đại diện dưới dạng cổng mở rộng tùy chọn (optional extension port).
+- Thiết kế bám sát phạm vi MVP đồng thời vẫn giữ được khả năng chuyển đổi (migration path) dễ dàng cho Storage và Audit sau này.

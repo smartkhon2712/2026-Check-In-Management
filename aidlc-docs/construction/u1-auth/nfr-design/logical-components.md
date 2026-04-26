@@ -1,93 +1,94 @@
-# Logical Components - u1-auth NFR Design
+# Các Thành phần Logic (Logical Components) - Thiết kế NFR U1 Auth
 
-## Component Model
+## Mô hình Thành phần (Component Model)
 
-## LC1 API Edge Throttle
+### LC1: Bộ điều tiết API biên (API Edge Throttle)
 
-- Responsibility:
-  - Enforce rate limits for auth endpoints.
-- Interfaces:
-  - Input: HTTP requests on auth routes
-  - Output: allowed request or throttled response
-- Key NFRs:
-  - Security (SEC-7), Performance protection
+- **Trách nhiệm**:
+  - Thực thi các giới hạn tần suất (rate limits) cho các endpoint xác thực.
+- **Giao diện (Interfaces)**:
+  - Đầu vào: Yêu cầu HTTP gửi đến các route xác thực.
+  - Đầu ra: Cho phép request đi qua hoặc trả về lỗi bị giới hạn (throttled).
+- **NFR chính đáp ứng**:
+  - Bảo mật (SEC-7), Bảo vệ hiệu năng.
 
-## LC2 Auth Controller Validation Layer
+### LC2: Lớp xác thực của Auth Controller (Validation Layer)
 
-- Responsibility:
-  - DTO schema validation and request normalization.
-- Interfaces:
-  - Input: raw request payload
-  - Output: validated command DTO
-- Key NFRs:
-  - Reliability (RR-1), Maintainability (MR-1)
+- **Trách nhiệm**:
+  - Ràng buộc cấu trúc bằng DTO và chuẩn hóa request.
+- **Giao diện**:
+  - Đầu vào: Payload thô (raw) từ request.
+  - Đầu ra: Command DTO đã được kiểm tra tính hợp lệ.
+- **NFR chính đáp ứng**:
+  - Độ tin cậy (RR-1), Tính bảo trì (MR-1).
 
-## LC3 Auth Use Case Engine
+### LC3: Động cơ Nghiệp vụ Xác thực (Auth Use Case Engine)
 
-- Responsibility:
-  - Execute login/change-password/refresh/logout workflows.
-  - Apply business and security decision rules.
-- Interfaces:
-  - Input: validated commands + identity context
-  - Output: token pair or operation result
-- Key NFRs:
-  - Performance, Security, Reliability
+- **Trách nhiệm**:
+  - Thực thi các luồng xử lý: đăng nhập, đổi mật khẩu, làm mới token, đăng xuất.
+  - Áp dụng các quy tắc quyết định về nghiệp vụ và bảo mật.
+- **Giao diện**:
+  - Đầu vào: Các command đã hợp lệ + identity context.
+  - Đầu ra: Cặp token hoặc kết quả thao tác.
+- **NFR chính đáp ứng**:
+  - Hiệu năng, Bảo mật, Độ tin cậy.
 
-## LC4 Credential Security Adapter
+### LC4: Adapter Bảo mật Thông tin xác thực (Credential Security Adapter)
 
-- Responsibility:
-  - Hash and verify password credentials using configured cost factors.
-- Interfaces:
-  - verify(plain, hash), hash(plain)
-- Key NFRs:
-  - Security (SEC-3), Performance (PR-4)
+- **Trách nhiệm**:
+  - Băm (hash) và xác minh mật khẩu bằng cấu hình hệ số chi phí (cost factors).
+- **Giao diện**:
+  - `verify(plain, hash)`, `hash(plain)`.
+- **NFR chính đáp ứng**:
+  - Bảo mật (SEC-3), Hiệu năng (PR-4).
 
-## LC5 Token Provider
+### LC5: Cung cấp Token (Token Provider)
 
-- Responsibility:
-  - Issue and verify JWT tokens with configured TTL/claims.
-- Interfaces:
-  - signAccess, signRefresh, verifyToken
-- Key NFRs:
-  - Security (SEC-1, SEC-2), Maintainability (MR-4)
+- **Trách nhiệm**:
+  - Phát hành và xác minh token JWT theo các thông số cấu hình về TTL và payload (claims).
+  - Đồng bộ thời gian tạo (`issuedAt`) và thời gian hết hạn (`expiry`) theo cấu hình múi giờ chuẩn của hệ thống (`Asia/Ho_Chi_Minh`).
+- **Giao diện**:
+  - `signAccess`, `signRefresh`, `verifyToken`.
+- **NFR chính đáp ứng**:
+  - Bảo mật (SEC-1, SEC-2), Tính bảo trì (MR-4), Tuân thủ Dữ liệu (CD-3).
 
-## LC6 Refresh Token Session Store
+### LC6: Lưu trữ Phiên Refresh Token (Refresh Token Session Store)
 
-- Responsibility:
-  - Persist refresh token identifiers for rotation and revocation checks.
-- Interfaces:
-  - createSession, rotateSession, revokeSession, validateSession
-- Key NFRs:
-  - Scalability (SR-3), Security (SEC-5), Reliability (RR-2)
+- **Trách nhiệm**:
+  - Lưu giữ các định danh refresh token phục vụ việc kiểm tra xoay vòng (rotation) và thu hồi (revocation).
+- **Giao diện**:
+  - `createSession`, `rotateSession`, `revokeSession`, `validateSession`.
+- **NFR chính đáp ứng**:
+  - Khả năng mở rộng (SR-3), Bảo mật (SEC-5), Độ tin cậy (RR-2).
 
-## LC7 Auth Observability Adapter
+### LC7: Adapter Giám sát Xác thực (Auth Observability Adapter)
 
-- Responsibility:
-  - Publish auth metrics and structured logs.
-- Interfaces:
-  - recordMetric, logEvent (redacted)
-- Key NFRs:
-  - Observability (OBS-1..OBS-3), Compliance (CD-1)
+- **Trách nhiệm**:
+  - Đẩy các số liệu (metrics) xác thực và ghi log có cấu trúc (structured logs).
+- **Giao diện**:
+  - `recordMetric`, `logEvent` (với dữ liệu đã được che giấu nhạy cảm - redacted).
+- **NFR chính đáp ứng**:
+  - Giám sát (OBS-1..OBS-3), Tuân thủ (CD-1).
 
-## LC8 Configuration Provider
+### LC8: Cung cấp Cấu hình (Configuration Provider)
 
-- Responsibility:
-  - Centralize secure loading of secrets and NFR runtime parameters.
-- Interfaces:
-  - getJwtSecret, getTtlConfig, getHashCost, getThrottlePolicy
-- Key NFRs:
-  - Maintainability (MR-4), Compliance (CD-2)
+- **Trách nhiệm**:
+  - Tập trung quản lý và tải an toàn các secret cũng như thông số chạy (runtime parameters) cho NFR.
+- **Giao diện**:
+  - `getJwtSecret`, `getTtlConfig`, `getHashCost`, `getThrottlePolicy`, `getTimezoneConfig`.
+- **NFR chính đáp ứng**:
+  - Tính bảo trì (MR-4), Tuân thủ (CD-2, CD-3).
 
-## Interaction Flow (NFR-centric)
+## Luồng Tương tác định hướng NFR (NFR-centric Interaction Flow)
 
-1. Request -> LC1 throttle check
-2. Payload -> LC2 validation
-3. Auth operation -> LC3 orchestration
-4. Credential/token operations via LC4 + LC5 + LC6
-5. Metrics/logs emitted via LC7
-6. Runtime params resolved from LC8
+1. Yêu cầu (Request) -> Kiểm tra giới hạn tại **LC1**.
+2. Dữ liệu (Payload) -> Kiểm tra tính hợp lệ tại **LC2**.
+3. Thao tác xác thực -> Điều phối tại **LC3**.
+4. Các hoạt động xử lý mật khẩu/token thông qua **LC4** + **LC5** + **LC6**.
+5. Log và Metrics được phát hành qua **LC7**.
+6. Các thông số runtime (múi giờ, TTL, secret) được lấy từ **LC8**.
 
-## Deployment-Neutral Notes
+## Ghi chú Độc lập Triển khai (Deployment-Neutral Notes)
 
-- Logical components are technology-agnostic boundaries; concrete implementations are selected in infrastructure/code stages.
-- LC6 can be backed by database table in MVP and migrated to cache-backed store later without contract changes.
+- Các thành phần logic là các ranh giới không phụ thuộc công nghệ; các triển khai cụ thể sẽ được chọn ở các giai đoạn về cơ sở hạ tầng và code.
+- Mặc định ở MVP, **LC6** có thể được triển khai bằng bảng (table) trên database, và sau này có thể di chuyển sang Redis/Cache store mà không cần thay đổi giao ước.

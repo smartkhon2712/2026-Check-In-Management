@@ -1,14 +1,13 @@
-# Component Dependency
+# Phụ thuộc giữa các Component (Component Dependency)
 
-## Dependency Matrix
+## Ma trận Phụ thuộc (Dependency Matrix)
 
-Legend:
+Chú giải:
+- D = Phụ thuộc trực tiếp (Direct dependency)
+- O = Phụ thuộc tùy chọn (Optional dependency)
+- - = Không có phụ thuộc
 
-- D = Direct dependency
-- O = Optional dependency
-- - = No dependency
-
-| From \ To       | Auth | Users | Attendance | AdminAttendance | Storage | Persistence | AuditPort | Frontend |
+| Từ \ Đến        | Auth | Users | Attendance | AdminAttendance | Storage | Persistence | AuditPort | Frontend |
 | --------------- | ---- | ----- | ---------- | --------------- | ------- | ----------- | --------- | -------- |
 | Auth            | -    | D     | -          | -               | -       | D           | -         | -        |
 | Users           | -    | -     | -          | -               | -       | D           | -         | -        |
@@ -16,26 +15,26 @@ Legend:
 | AdminAttendance | -    | D     | D          | -               | -       | D           | O         | -        |
 | Frontend        | D    | D     | D          | D               | -       | -           | -         | -        |
 
-## Communication Patterns
+## Mẫu Giao tiếp (Communication Patterns)
 
-- Frontend -> Backend: REST/JSON over HTTPS.
-- Controller -> Service -> Repository/Storage: synchronous in-process calls.
-- Storage access: via StorageService abstraction.
-- Audit integration: optional port call from AdminAttendanceService.
+- Frontend -> Backend: Gọi qua REST/JSON trên nền HTTPS.
+- Controller -> Service -> Repository/Storage: Gọi đồng bộ nội bộ trong cùng process.
+- Thao tác tệp (Storage access): Thông qua lớp trừu tượng `StorageService`.
+- Tích hợp Audit: Cổng tùy chọn (optional port) được gọi từ `AdminAttendanceService`.
 
-## High-level Data Flow
+## Luồng Dữ liệu Tổng quan (High-level Data Flow)
 
-1. Employee login:
-   - Frontend -> Auth endpoint -> AuthService -> Users lookup -> token issue.
-2. Checkin/Checkout:
-   - Frontend upload + GPS -> Attendance service -> StorageService save -> Persistence write.
-3. Employee history:
-   - Frontend filter -> AttendanceHistoryService -> Persistence query -> response.
-4. Admin management:
-   - Frontend admin pages -> Users/AdminAttendance services -> Persistence updates.
+1. **Nhân viên đăng nhập**:
+   - Frontend -> Endpoint Auth -> AuthService -> Tra cứu Users -> Phát hành token.
+2. **Check in / Check out**:
+   - Frontend upload ảnh + GPS -> Attendance service -> StorageService lưu ảnh -> Persistence ghi dữ liệu.
+3. **Lịch sử cá nhân**:
+   - Frontend gửi bộ lọc -> AttendanceHistoryService -> Persistence truy vấn -> Trả về danh sách.
+4. **Quản lý của Admin**:
+   - Frontend Admin -> Users/AdminAttendance services -> Persistence cập nhật dữ liệu.
 
-## Coupling Strategy
+## Chiến lược Khớp nối (Coupling Strategy)
 
-- Domain modules are cohesive by business capability.
-- Shared technical concerns (storage, persistence, audit port) are abstracted behind interfaces.
-- Minimize controller logic to keep orchestration in service layer.
+- Các module nghiệp vụ (Domain modules) có tính liên kết cao theo từng tính năng kinh doanh (business capability).
+- Các thành phần kỹ thuật chung (storage, persistence, audit port) được trừu tượng hóa qua các Interface.
+- Hạn chế tối đa logic tại controller, giữ việc điều phối toàn bộ ở tầng service.

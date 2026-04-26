@@ -1,12 +1,14 @@
-import { createHash } from "crypto";
+import * as bcrypt from "bcrypt";
 
 export class PasswordService {
-  hashPassword(plainText: string): string {
-    return createHash("sha256").update(plainText).digest("hex");
+  private readonly saltRounds = 10;
+
+  async hashPassword(plainText: string): Promise<string> {
+    return bcrypt.hash(plainText, this.saltRounds);
   }
 
-  verifyPassword(plainText: string, hash: string): boolean {
-    return this.hashPassword(plainText) === hash;
+  async verifyPassword(plainText: string, hash: string): Promise<boolean> {
+    return bcrypt.compare(plainText, hash);
   }
 
   validatePolicy(newPassword: string, currentPassword: string): void {

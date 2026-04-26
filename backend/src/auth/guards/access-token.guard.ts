@@ -19,11 +19,11 @@ export class AccessTokenGuard implements CanActivate {
     @Inject(TokenService) private readonly tokenService: TokenService,
   ) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const authHeader = (req.headers.authorization as string) ?? "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
-    const payload = this.tokenService.parseAccessToken(token);
+    const payload = await this.tokenService.parseAccessToken(token);
 
     if (!payload) {
       throw new UnauthorizedException({

@@ -1,52 +1,52 @@
-# Deployment Architecture - u1-auth
+# Kiến Trúc Triển Khai (Deployment Architecture) - u1-auth
 
-## Runtime Topology
+## Sơ Đồ Môi Trường Chạy (Runtime Topology)
 
 1. Client (Web frontend)
 
-- Calls auth endpoints over HTTPS.
+- Gọi các điểm cuối auth thông qua HTTPS.
 
-2. Edge/Ingress
+2. Cạnh/Cổng vào (Edge/Ingress)
 
-- Reverse proxy or load balancer routes /auth/\* traffic to backend service.
-- Applies TLS termination and optional edge rate limits.
+- Reverse proxy hoặc load balancer định tuyến lưu lượng /auth/\* tới dịch vụ backend.
+- Đảm nhận việc kết thúc TLS (TLS termination) và tùy chọn giới hạn tốc độ tại biên (edge rate limits).
 
-3. Backend Auth Service
+3. Dịch Vụ Auth Backend
 
-- NestJS auth module inside backend application runtime.
-- Executes login/change-password/refresh/logout workflows.
+- Module auth NestJS nằm trong runtime của ứng dụng backend.
+- Thực thi các luồng công việc đăng nhập/đổi mật khẩu/làm mới/đăng xuất (login/change-password/refresh/logout).
 
-4. Data Layer
+4. Lớp Dữ Liệu (Data Layer)
 
-- PostgreSQL for user credentials metadata and refresh-session state.
-- RDS in production, local Docker PostgreSQL in development.
+- Cơ sở dữ liệu PostgreSQL (kết nối qua Prisma ORM) để lưu trữ siêu dữ liệu (metadata) của thông tin xác thực người dùng và trạng thái phiên làm mới (refresh-session).
+- Sử dụng RDS trên môi trường sản xuất (Prod), PostgreSQL Docker cục bộ trên môi trường phát triển (Dev).
 
-5. Observability Layer
+5. Lớp Quan Sát (Observability Layer)
 
-- Centralized logs and metric exporters.
-- Alerting on failure ratio and latency SLO drift.
+- Tập trung hóa hệ thống log và các bộ xuất chỉ số (metric exporters).
+- Cảnh báo dựa trên tỷ lệ lỗi và sự sai lệch SLO của độ trễ (latency SLO drift).
 
-## Deployment Pipeline Alignment
+## Sự Đồng Bộ Chuỗi Triển Khai (Deployment Pipeline Alignment)
 
-- Build backend artifact -> deploy to target runtime -> run post-deploy smoke checks for auth endpoints.
-- Required smoke checks:
-  - login success + failure path
-  - refresh token rotation path
-  - change-password path
+- Build artifact cho backend -> triển khai tới runtime mục tiêu -> chạy các kiểm tra khói (smoke checks) sau khi triển khai cho các điểm cuối auth.
+- Các kiểm tra khói bắt buộc:
+  - Luồng đăng nhập thành công + thất bại.
+  - Luồng xoay vòng refresh token.
+  - Luồng đổi mật khẩu.
 
-## Availability and Resilience Notes
+## Lưu Ý Về Khả Năng Sẵn Sàng & Khôi Phục (Availability and Resilience Notes)
 
-- Stateless auth runtime enables horizontal scale-out.
-- Failure in DB dependency returns controlled error responses (no sensitive leak).
-- Refresh token rotation must be atomic at persistence boundary to avoid token race issues.
+- Runtime auth phi trạng thái (stateless) cho phép mở rộng quy mô theo chiều ngang (horizontal scale-out).
+- Sự cố ở các phụ thuộc cơ sở dữ liệu sẽ trả về các phản hồi lỗi được kiểm soát (không rò rỉ thông tin nhạy cảm).
+- Quá trình xoay vòng refresh token phải đảm bảo tính nguyên tử (atomic) tại ranh giới lưu trữ để tránh các vấn đề điều kiện tương tranh (race issues) đối với token.
 
-## Security Boundary Notes
+## Lưu Ý Về Ranh Giới Bảo Mật (Security Boundary Notes)
 
-- DB port not publicly exposed.
-- Auth secrets rotated operationally and injected at runtime.
-- No plaintext credential/token logging.
+- Cổng cơ sở dữ liệu không được bộc lộ công khai.
+- Các secret auth được xoay vòng theo quy trình vận hành và được tiêm (injected) vào lúc chạy (runtime).
+- Không ghi log token hay thông tin xác thực ở dạng văn bản thuần túy (plaintext).
 
-## Future Evolution Path
+## Định Hướng Phát Triển Tương Lai (Future Evolution Path)
 
-- Add Redis session cache if auth throughput grows beyond MVP target.
-- Move to autoscaling group/container orchestration when deployment maturity increases.
+- Thêm bộ nhớ cache phiên làm việc bằng Redis nếu lưu lượng truy cập auth phát triển vượt qua mục tiêu MVP.
+- Chuyển sang sử dụng nhóm tự động mở rộng (autoscaling group) hoặc bộ điều phối container (container orchestration) khi mức độ trưởng thành của triển khai tăng lên.

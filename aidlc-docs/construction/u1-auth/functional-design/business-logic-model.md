@@ -1,47 +1,47 @@
-# Business Logic Model - U1 Auth
+# Mô hình Logic Nghiệp vụ (Business Logic Model) - U1 Auth
 
-## Core Workflows
+## Luồng nghiệp vụ cốt lõi (Core Workflows)
 
-## WF-1 Login (username/phone + password)
+### WF-1: Đăng nhập (username/phone + mật khẩu)
 
-1. Receive LoginRequestDto(loginId, password).
-2. Normalize loginId to LoginIdentifier.
-3. Resolve user by loginId via Users lookup.
-4. Verify password against passwordHash.
-5. If valid, issue token pair (access + refresh).
-6. Return TokenPairResponseDto.
+1. Nhận yêu cầu `LoginRequestDto(loginId, password)`.
+2. Chuẩn hóa (Normalize) `loginId` thành định dạng `LoginIdentifier`.
+3. Tra cứu người dùng bằng `loginId` qua bảng `Users`.
+4. Xác minh (Verify) mật khẩu so với `passwordHash` (bằng bcrypt).
+5. Nếu hợp lệ, phát hành cặp token (access token + refresh token).
+6. Trả về `TokenPairResponseDto`.
 
-## WF-2 Login Validation Failure
+### WF-2: Xử lý lỗi đăng nhập
 
-1. Validate input fields.
-2. If loginId/password missing -> return validation error.
-3. If user not found or password mismatch -> return authentication failure.
+1. Xác thực (Validate) các trường đầu vào.
+2. Nếu `loginId` hoặc `password` bị thiếu -> trả về lỗi validation.
+3. Nếu không tìm thấy người dùng hoặc mật khẩu không khớp -> trả về lỗi xác thực thất bại chung chung (tránh lộ tài khoản).
 
-## WF-3 Change Password
+### WF-3: Đổi mật khẩu (Change Password)
 
-1. Authenticate user context from access token.
-2. Receive ChangePasswordRequestDto(currentPassword, newPassword).
-3. Verify currentPassword.
-4. Validate new password policy.
-5. Hash new password and update user credentials.
-6. Return operation success.
+1. Xác thực context người dùng từ access token.
+2. Nhận yêu cầu `ChangePasswordRequestDto(currentPassword, newPassword)`.
+3. Xác minh `currentPassword` có khớp với hiện tại không.
+4. Kiểm tra `newPassword` theo chính sách mật khẩu tối thiểu.
+5. Mã hóa (hash) mật khẩu mới và cập nhật vào thông tin người dùng.
+6. Trả về trạng thái thao tác thành công.
 
-## WF-4 Refresh Token
+### WF-4: Refresh Token
 
-1. Receive RefreshTokenRequestDto(refreshToken).
-2. Validate signature, expiry, and token id legitimacy.
-3. Load user context.
-4. Issue new token pair (rotation).
-5. Return new tokens.
+1. Nhận yêu cầu `RefreshTokenRequestDto(refreshToken)`.
+2. Kiểm tra chữ ký, thời hạn và tính hợp lệ của token id.
+3. Tải context người dùng.
+4. Phát hành cặp token mới (cơ chế rotation).
+5. Trả về cặp token mới.
 
-## WF-5 Logout
+### WF-5: Đăng xuất (Logout)
 
-1. Receive logout request with user context.
-2. Invalidate current refresh token id (or rotate to revoked state).
-3. Return operation success.
+1. Nhận yêu cầu đăng xuất đi kèm context người dùng.
+2. Vô hiệu hóa refresh token hiện tại (hoặc chuyển sang trạng thái đã thu hồi - revoked).
+3. Trả về trạng thái thao tác thành công.
 
-## State Transitions
+## Chuyển đổi trạng thái (State Transitions)
 
-- Anonymous -> Authenticated (after successful WF-1)
-- Authenticated -> Authenticated (WF-4 rotation)
-- Authenticated -> Anonymous (WF-5 logout)
+- Ẩn danh (Anonymous) -> Đã xác thực (Authenticated) (sau khi WF-1 thành công)
+- Đã xác thực -> Đã xác thực (WF-4 rotation)
+- Đã xác thực -> Ẩn danh (WF-5 đăng xuất thành công)

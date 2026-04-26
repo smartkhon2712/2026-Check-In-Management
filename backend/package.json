@@ -1,5 +1,5 @@
 {
-  "name": "u1-auth-backend",
+  "name": "backend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,13 +8,14 @@
     "start": "node dist/main.js",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "test:u1-auth": "tsx --test ./tests/u1-auth/*.test.ts"
+    "test:auth": "tsx --test ./tests/auth/*.test.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.19",
     "@nestjs/core": "^11.1.19",
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/platform-express": "^11.1.19",
+    "@prisma/adapter-pg": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "bcrypt": "^6.0.0",
     "class-transformer": "^0.5.1",
@@ -23,6 +24,7 @@
     "dotenv": "^17.4.2",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.1.1",
+    "pg": "^8.20.0",
     "prisma": "^7.8.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
@@ -33,6 +35,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/multer": "^2.1.0",
     "@types/node": "^25.6.0",
+    "@types/pg": "^8.20.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3"
   }

@@ -1,8 +1,8 @@
 import assert from "assert";
-import { AuthService } from "../../src/u1-auth/services/auth.service";
-import { InMemoryUserLookupRepository } from "../../src/u1-auth/repositories/user-lookup.repository";
-import { InMemoryRefreshSessionRepository } from "../../src/u1-auth/repositories/refresh-session.repository";
-import { PasswordService } from "../../src/u1-auth/services/password.service";
+import { AuthService } from "../../src/auth/services/auth.service";
+import { InMemoryUserLookupRepository } from "../../src/auth/repositories/user-lookup.repository";
+import { InMemoryRefreshSessionRepository } from "../../src/auth/repositories/refresh-session.repository";
+import { PasswordService } from "../../src/auth/services/password.service";
 
 (async () => {
   const password = new PasswordService();

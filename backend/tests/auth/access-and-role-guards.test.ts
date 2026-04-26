@@ -1,10 +1,10 @@
 import assert from "assert";
 import type { ExecutionContext } from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { TokenService } from "../../src/u1-auth/services/token.service";
-import { AccessTokenGuard } from "../../src/u1-auth/guards/access-token.guard";
-import { RolesGuard } from "../../src/u1-auth/guards/roles.guard";
-import { REQUIRED_ROLES_KEY } from "../../src/u1-auth/decorators/roles.decorator";
+import { TokenService } from "../../src/auth/services/token.service";
+import { AccessTokenGuard } from "../../src/auth/guards/access-token.guard";
+import { RolesGuard } from "../../src/auth/guards/roles.guard";
+import { REQUIRED_ROLES_KEY } from "../../src/auth/decorators/roles.decorator";
 
 function createExecutionContext(
   req: Record<string, unknown>,

@@ -1,15 +1,15 @@
-# API Layer Summary - u1-auth
+# Tóm tắt Tầng API (API Layer Summary) - u1-auth
 
-Implemented endpoints (controller methods):
+Các điểm cuối (endpoints / controller methods) đã triển khai:
 
 - POST /auth/login
 - POST /auth/change-password
 - POST /auth/refresh-token
 - POST /auth/logout
 
-API concerns implemented:
+Các mối quan tâm (concerns) về API đã triển khai:
 
-- Deterministic error mapping
-- Generic auth failure response (non-enumeration)
-- Basic rate limiter hooks for login and refresh
-- DTO-oriented request/response contracts
+- Ánh xạ lỗi có tính xác định (Deterministic error mapping)
+- Phản hồi lỗi xác thực chung chung (Generic auth failure response - tránh dò rỉ tài khoản / non-enumeration)
+- Cấu hình giới hạn tần suất cơ bản (Basic rate limiter hooks) cho đăng nhập và làm mới token
+- Giao ước yêu cầu/phản hồi định hướng theo DTO (DTO-oriented request/response contracts)

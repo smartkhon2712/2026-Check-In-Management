@@ -1,55 +1,58 @@
-# Infrastructure Design - u1-auth
+# Thiết Kế Hạ Tầng (Infrastructure Design) - u1-auth
 
-## Service Mapping
+## Ánh Xạ Dịch Vụ (Service Mapping)
 
-## Compute
+*(Chưa có thông tin cụ thể, sử dụng hạ tầng chung)*
 
-- Auth API runtime:
-  - Dev: NestJS process in local Docker/container or local node runtime.
-  - Prod: Backend service deployed on AWS EC2 (per steering baseline) with process manager/containerized service.
+## Nền Tảng Tính Toán (Compute)
 
-## Storage
+- Môi trường chạy Auth API:
+  - Môi trường phát triển (Dev): Tiến trình NestJS chạy cục bộ bằng Docker/container hoặc môi trường Node cục bộ.
+  - Môi trường sản xuất (Prod): Dịch vụ Backend được triển khai trên AWS EC2 (theo cơ sở chỉ đạo của dự án) cùng với process manager hoặc containerized service.
 
-- Primary data store:
-  - PostgreSQL (local Docker in dev, AWS RDS in prod).
-- Token session/revocation metadata:
-  - MVP: Persist in PostgreSQL table.
-  - Future: Optional migration to Redis for lower-latency rotation checks.
+## Lưu Trữ (Storage)
 
-## Networking
+- Kho lưu trữ dữ liệu chính:
+  - Hệ quản trị CSDL: PostgreSQL (Docker cục bộ cho Dev, AWS RDS cho Prod).
+  - Tương tác dữ liệu (Data Access Layer): Sử dụng Prisma ORM để quản lý schema và truy vấn dữ liệu theo quyết định kỹ thuật.
+- Dữ liệu meta của phiên làm việc/thu hồi token (Token session/revocation metadata):
+  - Giai đoạn MVP: Lưu trữ trên bảng PostgreSQL.
+  - Tương lai: Tùy chọn chuyển sang Redis để giảm độ trễ khi kiểm tra xoay vòng token.
 
-- Public entry:
-  - HTTPS endpoint exposed via reverse proxy / load balancer.
-- Internal flow:
-  - Auth service to RDS in private network path/security group allowlist.
+## Mạng (Networking)
 
-## Security Controls
+- Điểm truy cập công khai (Public entry):
+  - Điểm cuối HTTPS được bộc lộ qua reverse proxy / load balancer.
+- Luồng nội bộ (Internal flow):
+  - Dịch vụ Auth kết nối với RDS qua đường dẫn mạng nội bộ / danh sách cho phép (allowlist) của security group.
 
-- TLS enforcement for all external auth endpoints.
-- JWT secrets and hash cost config in environment variables/secret store.
-- Security groups/firewall rules restrict DB access to backend service only.
-- Endpoint throttling policy on login and refresh routes.
+## Kiểm Soát Bảo Mật (Security Controls)
 
-## Observability
+- Bắt buộc dùng TLS cho toàn bộ các điểm cuối auth bên ngoài.
+- Các secret JWT và chi phí mã hóa (hash cost) được cấu hình qua biến môi trường hoặc kho lưu trữ secret (secret store).
+- Các quy tắc tường lửa/security group giới hạn chỉ cho phép dịch vụ backend truy cập vào cơ sở dữ liệu.
+- Áp dụng chính sách giới hạn lưu lượng (Throttling policy) trên các tuyến đăng nhập và làm mới token (login/refresh).
 
-- Application logs:
-  - Structured logs with redaction for credentials/tokens.
-- Metrics:
-  - login success/failure counts, refresh failure counts, p95 latency per endpoint.
-- Alerts:
-  - auth failure ratio threshold breach
-  - sustained latency regression for login/refresh
+## Khả Năng Quan Sát (Observability)
 
-## Environment Strategy
+- Nhật ký ứng dụng (Application logs):
+  - Log có cấu trúc, che khuất (redaction) đối với thông tin xác thực/token.
+- Chỉ số (Metrics):
+  - Số lượng đăng nhập thành công/thất bại, số lượng làm mới thất bại, độ trễ p95 cho mỗi điểm cuối.
+- Cảnh báo (Alerts):
+  - Vượt ngưỡng tỷ lệ lỗi xác thực.
+  - Độ trễ kéo dài bất thường đối với đăng nhập/làm mới token.
 
-- Dev:
-  - Local database + local backend runtime
-  - Simplified secret management via local env files
-- Staging/Prod:
-  - EC2 backend, RDS PostgreSQL, secured env/secret injection
-  - HTTPS and production-grade logging/monitoring enabled
+## Chiến Lược Môi Trường (Environment Strategy)
 
-## Shared Infrastructure Considerations
+- Môi trường phát triển (Dev):
+  - Cơ sở dữ liệu cục bộ + runtime backend cục bộ.
+  - Quản lý secret đơn giản qua file env cục bộ.
+- Môi trường Staging/Prod:
+  - Backend EC2, RDS PostgreSQL, môi trường bảo mật/tiêm secret.
+  - Kích hoạt HTTPS và hệ thống logging/monitoring chuẩn sản xuất.
 
-- Auth unit reuses shared backend runtime, database cluster, and monitoring stack.
-- No additional dedicated queue/cache infrastructure required for MVP.
+## Lưu Ý Về Hạ Tầng Dùng Chung (Shared Infrastructure Considerations)
+
+- Đơn vị Auth sử dụng lại runtime backend, cụm cơ sở dữ liệu và ngăn xếp giám sát dùng chung.
+- Không yêu cầu hạ tầng queue/cache chuyên dụng cho giai đoạn MVP.
