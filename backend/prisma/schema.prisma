@@ -10,8 +10,11 @@ model User {
   id           String           @id @default(uuid())
   username     String           @unique
   phone        String           @unique
+  full_name    String?          @map("full_name")
+  employee_id  String?          @unique @map("employee_id")
   passwordHash String
   role         String           @default("USER")
+  deletedAt    DateTime?        @map("deleted_at") @db.Timestamp()
   sessions     RefreshSession[]
 
   @@map("users")

@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
   --bg-gradient-start: #f8fafc;
   --bg-gradient-end: #f1f5f9;

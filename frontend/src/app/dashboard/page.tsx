@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { authApi } from "../../auth/services/authApi";
 import styles from "./dashboard.module.css";
 
 export default function DashboardPage() {
@@ -80,20 +81,37 @@ export default function DashboardPage() {
             </div>
           </Link>
           
-          <div className={`glass-panel ${styles.actionCard} ${styles.disabledAction}`}>
-            <div className={styles.actionIcon}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
+          {user.role === "Quản trị viên" ? (
+            <Link href="/admin/users" className={`glass-panel ${styles.actionCard}`}>
+              <div className={styles.actionIcon}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div className={styles.actionText}>
+                <h3>Quản lý nhân viên</h3>
+                <p>Quản lý tài khoản và phân quyền</p>
+              </div>
+            </Link>
+          ) : (
+            <div className={`glass-panel ${styles.actionCard} ${styles.disabledAction}`}>
+              <div className={styles.actionIcon}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <div className={styles.actionText}>
+                <h3>Quản lý nhân viên</h3>
+                <p>Tính năng chỉ dành cho quản trị viên</p>
+              </div>
             </div>
-            <div className={styles.actionText}>
-              <h3>Quản lý nhân viên</h3>
-              <p>Tính năng đang phát triển</p>
-            </div>
-          </div>
+          )}
         </div>
       </main>
     </div>
