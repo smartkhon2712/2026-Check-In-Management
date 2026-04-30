@@ -4,18 +4,19 @@
 
 ### Framework
 
-- Next.js (App Router)
+- Next.js (App Router) - v16.2+
 
 ### Thư viện chính
 
-- React
+- React - v19+
 - TypeScript
-- Tailwind CSS (UI)
-- Shadcn/UI
-- React Hook Form (form handling)
-- Zod (validation)
-- Axios
-- Zustand
+- Tailwind CSS v4 (Styling)
+- Shadcn/UI (Component collection)
+- Lucide React (Icons)
+- React Hook Form (Form handling)
+- Zod (Validation)
+- Axios (HTTP Client)
+- Zustand (State Management)
 
 ### Tính năng
 
@@ -30,20 +31,25 @@
 
 ### Framework
 
-- NestJS
+- NestJS - v11+
 
 ### Thư viện chính
 
-- JWT (authentication)
-- bcrypt (hash password)
-- multer (upload ảnh)
+- JWT (Authentication)
+- bcrypt (Hash password)
+- multer (Upload ảnh)
 - cors
 - dotenv
-- class-validator
+- class-validator & class-transformer
+- @nestjs/throttler (Rate limiting)
+- ioredis (Redis client)
+- date-fns (Date manipulation)
+- uuid
 
 ### Database
 
-- PostgreSQL
+- PostgreSQL (Primary)
+- SQLite (Local development/testing)
 
 ### ORM
 
@@ -53,18 +59,26 @@
 
 ## 3. Storage
 
-- Local cho phát triển và AWS S3 cho production (lưu ảnh check in/check out)
+- Local cho phát triển
+- AWS S3 cho production (Lưu ảnh check in/check out)
 
 ---
 
-## 4. Authentication
+## 4. Infrastructure & Caching
 
-- JWT access token
-- Refresh token
+- **Redis**: Sử dụng cho throttling/rate limiting và caching.
+- **Docker**: Sử dụng docker-compose cho Postgres và Redis ở môi trường local.
 
 ---
 
-## 5. Deployment
+## 5. Authentication
+
+- JWT Access Token
+- Refresh Token
+
+---
+
+## 6. Deployment
 
 ### Frontend
 
@@ -76,12 +90,13 @@
 
 ### Database
 
-- Docker local cho phát triển và AWS RDS cho production
+- Docker local cho phát triển
+- AWS RDS cho production
 
 ---
 
-## 6. Dev Tools
+## 7. Dev Tools
 
 - ESLint
 - Prettier
-- Husky (git hooks)
+- tsx (Runtime cho testing/scripts)

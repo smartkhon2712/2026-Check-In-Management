@@ -1,73 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { authApi } from "../../auth/services/authApi";
+import { useAuthStore } from "@/store/authStore";
+import { SidebarLayout } from "@/components/layout/SidebarLayout";
 import styles from "./dashboard.module.css";
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<{ username: string; role: string } | null>(null);
+  const { user } = useAuthStore();
 
-  useEffect(() => {
-    const token = localStorage.getItem("accessToken");
-    if (!token) {
-      router.push("/");
-    } else {
-      try {
-        const base64Url = token.split('.')[1];
-        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        const payload = JSON.parse(window.atob(base64));
-        setUser({
-          username: payload.username || "Người dùng",
-          role: payload.role === "admin" ? "Quản trị viên" : "Nhân viên"
-        });
-      } catch (e) {
-        localStorage.clear();
-        router.push("/");
-      }
-    }
-  }, [router]);
-
-  const handleLogout = async () => {
-    const refreshToken = localStorage.getItem("refreshToken");
-    if (refreshToken) {
-      try {
-        await authApi.logout(refreshToken);
-      } catch (e) {
-        console.error("Logout error:", e);
-      }
-    }
-    localStorage.clear();
-    router.push("/");
-  };
-
-  if (!user) return (
-    <div className={styles.loadingContainer}>
-      <div className={styles.spinner}></div>
-      <p>Đang tải dữ liệu...</p>
-    </div>
-  );
+  if (!user) return null;
 
   return (
-    <div className={styles.dashboardLayout}>
-      <header className={styles.header}>
-        <div className={styles.logo}>
-          <span className={styles.gradientText}>Nexus</span> Chấm Công
-        </div>
-        <button onClick={handleLogout} className={styles.logoutButton}>Đăng xuất</button>
-      </header>
-      
-      <main className={styles.mainContent}>
+    <SidebarLayout>
+      <div className={styles.mainContent}>
         <div className={`glass-panel ${styles.welcomeCard}`}>
           <div className={styles.welcomeInfo}>
             <h1 className={styles.welcomeTitle}>Xin chào, <span className={styles.gradientText}>{user.username}</span>!</h1>
-            <p className={styles.welcomeSubtitle}>Bạn đang đăng nhập với quyền <strong>{user.role}</strong>. Chúc bạn một ngày làm việc hiệu quả.</p>
+            <p className={styles.welcomeSubtitle}>Bạn đang đăng nhập với quyền <strong>{user.role === 'admin' ? 'Quản trị viên' : 'Nhân viên'}</strong>. Chúc bạn một ngày làm việc hiệu quả.</p>
           </div>
         </div>
         
         <div className={styles.quickActions}>
+          <Link href="/attendance" className={`glass-panel ${styles.actionCard}`}>
+            <div className={styles.actionIcon}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div className={styles.actionText}>
+              <h3>Chấm công</h3>
+              <p>Thực hiện check-in/check-out hàng ngày</p>
+            </div>
+          </Link>
+          
           <Link href="/change-password" className={`glass-panel ${styles.actionCard}`}>
             <div className={styles.actionIcon}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -81,7 +50,7 @@ export default function DashboardPage() {
             </div>
           </Link>
           
-          {user.role === "Quản trị viên" ? (
+          {user.role === "admin" ? (
             <Link href="/admin/users" className={`glass-panel ${styles.actionCard}`}>
               <div className={styles.actionIcon}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -113,7 +82,7 @@ export default function DashboardPage() {
             </div>
           )}
         </div>
-      </main>
-    </div>
+      </div>
+    </SidebarLayout>
   );
 }

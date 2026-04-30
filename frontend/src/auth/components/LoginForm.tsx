@@ -2,44 +2,36 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { authApi } from "../services/authApi";
+import { useAuthStore } from "@/store/authStore";
 import styles from "./LoginForm.module.css";
 
 export function LoginForm() {
   const router = useRouter();
   const [loginId, setLoginId] = useState("");
   const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { login, isLoading, error } = useAuthStore();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
-    setError(null);
-    try {
-      const result = await authApi.login({ loginId, password });
-      localStorage.setItem("accessToken", result.accessToken);
-      localStorage.setItem("refreshToken", result.refreshToken);
+    const success = await login(loginId, password);
+    if (success) {
       router.push("/dashboard");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Đăng nhập thất bại");
-    } finally {
-      setLoading(false);
     }
   }
 
   return (
     <form data-testid="login-form" onSubmit={handleSubmit} className={styles.form}>
       <div className={styles.inputGroup}>
-        <label className={styles.label} htmlFor="loginId">Tên đăng nhập / Số điện thoại</label>
+        <label className={styles.label} htmlFor="loginId">Tên đăng nhập</label>
         <input
           id="loginId"
           data-testid="login-form-loginid-input"
           value={loginId}
           onChange={(e) => setLoginId(e.target.value)}
-          placeholder="Nhập thông tin của bạn"
+          placeholder="Username hoặc số điện thoại"
           className={styles.input}
           autoComplete="username"
+          required
         />
       </div>
       <div className={styles.inputGroup}>
@@ -53,16 +45,10 @@ export function LoginForm() {
           placeholder="••••••••"
           className={styles.input}
           autoComplete="current-password"
+          required
         />
       </div>
-      <button
-        data-testid="login-form-submit-button"
-        type="submit"
-        disabled={loading}
-        className={`${styles.button} ${loading ? styles.loading : ""}`}
-      >
-        {loading ? "Đang đăng nhập..." : "Đăng nhập"}
-      </button>
+
       {error && (
         <div
           data-testid="login-form-error-banner"
@@ -77,6 +63,18 @@ export function LoginForm() {
           <span>{error}</span>
         </div>
       )}
+
+      <button
+        data-testid="login-form-submit-button"
+        type="submit"
+        disabled={isLoading}
+        className={styles.submitButton}
+      >
+        <span className={styles.buttonContent}>
+          {isLoading && <span className={styles.spinner}></span>}
+          {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
+        </span>
+      </button>
     </form>
   );
 }

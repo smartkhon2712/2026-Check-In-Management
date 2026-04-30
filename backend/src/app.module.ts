@@ -1,21 +1,23 @@
-import { Module } from "@nestjs/common";
-import { AuthModule } from "./auth/auth.module";
-import { PrismaModule } from "./prisma/prisma.module";
-import { UsersModule } from "./users/users.module";
-import { ThrottlerModule } from "@nestjs/throttler";
-import { ThrottlerStorageRedisService } from "@nest-lab/throttler-storage-redis";
+import { Module } from '@nestjs/common';
+import { AuthModule } from './auth/auth.module';
+import { PrismaModule } from './prisma/prisma.module';
+import { UsersModule } from './users/users.module';
+import { AttendanceModule } from './attendance/attendance.module';
+import { ThrottlerModule } from '@nestjs/throttler';
+import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 
 @Module({
   imports: [
-    PrismaModule, 
+    PrismaModule,
     AuthModule,
     UsersModule,
+    AttendanceModule,
     ThrottlerModule.forRoot({
       throttlers: [
         {
           name: 'short',
           ttl: 60000,
-          limit: 10,
+          limit: 100, // for dev
         },
       ],
       storage: new ThrottlerStorageRedisService({

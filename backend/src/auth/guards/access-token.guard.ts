@@ -21,6 +21,7 @@ export class AccessTokenGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest<AuthenticatedRequest>();
+    console.log('AccessTokenGuard called. URL:', req.url, 'Headers:', JSON.stringify(req.headers));
     const authHeader = (req.headers.authorization as string) ?? "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
     const payload = await this.tokenService.parseAccessToken(token);

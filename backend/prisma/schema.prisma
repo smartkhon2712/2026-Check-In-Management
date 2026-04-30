@@ -7,28 +7,63 @@ datasource db {
 }
 
 model User {
-  id           String           @id @default(uuid())
-  username     String           @unique
-  phone        String           @unique
-  full_name    String?          @map("full_name")
-  employee_id  String?          @unique @map("employee_id")
-  passwordHash String
-  role         String           @default("USER")
-  deletedAt    DateTime?        @map("deleted_at") @db.Timestamp()
-  sessions     RefreshSession[]
+  id                 String              @id @default(uuid())
+  username           String              @unique
+  phone              String              @unique
+  passwordHash       String
+  role               String              @default("USER")
+  deletedAt          DateTime?           @map("deleted_at")
+  employee_id        String?             @unique @map("employee_id")
+  full_name          String?             @map("full_name")
+  attendanceRecords  AttendanceRecord[]
+  attendanceSessions AttendanceSession[]
+  sessions           RefreshSession[]
 
   @@map("users")
 }
 
+model AttendanceRecord {
+  id              String             @id @default(uuid())
+  userId          String             @map("user_id")
+  sessionId       String?            @map("session_id")
+  type            String
+  timestamp       DateTime           @default(now())
+  latitude        Float
+  longitude       Float
+  photoUrl        String?            @map("photo_url")
+  status          String             @default("VALID")
+  session         AttendanceSession? @relation("SessionRecords", fields: [sessionId], references: [id])
+  user            User               @relation(fields: [userId], references: [id])
+  checkInSession  AttendanceSession? @relation("CheckInRecord")
+  checkOutSession AttendanceSession? @relation("CheckOutRecord")
+
+  @@map("attendance_records")
+}
+
+model AttendanceSession {
+  id               String             @id @default(uuid())
+  userId           String             @map("user_id")
+  checkInRecordId  String             @unique @map("check_in_record_id")
+  checkOutRecordId String?            @unique @map("check_out_record_id")
+  date             DateTime
+  status           String             @default("OPEN")
+  records          AttendanceRecord[] @relation("SessionRecords")
+  checkInRecord    AttendanceRecord   @relation("CheckInRecord", fields: [checkInRecordId], references: [id])
+  checkOutRecord   AttendanceRecord?  @relation("CheckOutRecord", fields: [checkOutRecordId], references: [id])
+  user             User               @relation(fields: [userId], references: [id])
+
+  @@index([userId, status], map: "idx_attendance_sessions_user_status")
+  @@map("attendance_sessions")
+}
+
 model RefreshSession {
-  id        String   @id @db.VarChar(64)
-  userId    String   @map("user_id") @db.VarChar(64)
-  expiresAt DateTime @map("expires_at") @db.Timestamp()
+  id        String   @id
+  userId    String   @map("user_id")
+  expiresAt DateTime @map("expires_at")
   revoked   Boolean  @default(false)
-  createdAt DateTime @default(now()) @map("created_at") @db.Timestamp()
+  createdAt DateTime @default(now()) @map("created_at")
+  user      User     @relation(fields: [userId], references: [id])
 
-  user User @relation(fields: [userId], references: [id])
-
-  @@index([userId], name: "idx_refresh_sessions_user_id")
+  @@index([userId], map: "idx_refresh_sessions_user_id")
   @@map("refresh_sessions")
 }
