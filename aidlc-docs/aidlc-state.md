@@ -4,7 +4,7 @@
 
 - **Project Type**: Greenfield
 - **Start Date**: 2026-04-26T10:44:28Z
-- **Current Stage**: CONSTRUCTION - Code Generation (u1-auth)
+- **Current Stage**: CONSTRUCTION - Functional Design (u5-admin-attendance)
 
 ## Workspace State
 
@@ -56,9 +56,15 @@
 
 - [ ] Operations (Placeholder)
 
-## Current Status
+## Unit Progress
 
-- **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: Build & Test (Tailwind Fix) [COMPLETE]
-- **Next Stage**: Operations
-- **Status**: Đã sửa lỗi cấu hình Tailwind CSS (missing content option), tất cả các bài kiểm tra u1-u3 đã hoàn thành. Sẵn sàng cho lập kế hoạch vận hành (Operations).
+| Unit | Name                        | Functional | NFR Req | NFR Design | Infra | Code Gen |
+| ---- | --------------------------- | ---------- | ------- | ---------- | ----- | -------- |
+| U1   | Auth                        | [x]        | [x]     | [x]        | [x]   | [x]      |
+| U2   | Users                       | [x]        | [x]     | [x]        | [x]   | [x]      |
+| U3   | Attendance Check-In/Out     | [x]        | [x]     | [x]        | [x]   | [x]      |
+| U4   | Lịch sử Chấm công (History) | [x]        | [x]     | [x]        | [x]   | [x]      |
+| U5   | Admin Attendance Management | [ ]        | [ ]     | [ ]        | [ ]   | [ ]      |
+
+- **Next Stage**: Unit U5 (Admin Attendance Management) - Functional Design
+- **Status**: Unit 4 (Lịch sử Chấm công) đã hoàn thành và được approve. Bắt đầu giai đoạn Functional Design cho Unit 5.

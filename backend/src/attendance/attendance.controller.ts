@@ -9,10 +9,12 @@ import {
   UploadedFile,
   BadRequestException,
   Inject,
+  Query,
 } from '@nestjs/common';
 import { AttendanceService } from './attendance.service';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { AccessTokenGuard } from '../auth/guards/access-token.guard';
+import { GetHistoryQueryDto } from './dto/get-history-query.dto';
 
 console.log('AttendanceController file loaded');
 
@@ -34,6 +36,18 @@ export class AttendanceController {
     );
     const userId = req.authUser.userId; // Retrieved from JWT token payload
     return this.attendanceService.getStatus(userId);
+  }
+
+  @Get('history')
+  async getHistory(@Req() req: any, @Query() query: GetHistoryQueryDto) {
+    const userId = req.authUser.userId; // NFR: Data Scoping — userId always from JWT
+    return this.attendanceService.getHistory(
+      userId,
+      query.startDate,
+      query.endDate,
+      query.page ? Number(query.page) : 1,
+      query.limit ? Number(query.limit) : 10,
+    );
   }
 
   @Post('check-in')

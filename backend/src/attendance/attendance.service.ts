@@ -9,11 +9,21 @@ export class AttendanceService {
     @Inject(PrismaService) private prisma: PrismaService,
     @Inject(StorageService) private storageService: StorageService,
   ) {
-    console.log('AttendanceService initialized. Prisma:', !!this.prisma, 'Storage:', !!this.storageService);
+    console.log(
+      'AttendanceService initialized. Prisma:',
+      !!this.prisma,
+      'Storage:',
+      !!this.storageService,
+    );
   }
 
   async getStatus(userId: string) {
-    console.log('AttendanceService.getStatus called for user:', userId, 'prisma:', !!this.prisma);
+    console.log(
+      'AttendanceService.getStatus called for user:',
+      userId,
+      'prisma:',
+      !!this.prisma,
+    );
     try {
       const today = new Date();
       // Get the most recent session for today
@@ -31,14 +41,14 @@ export class AttendanceService {
         include: {
           checkInRecord: true,
           checkOutRecord: true,
-        }
+        },
       });
       console.log('Prisma query success. Session found:', !!session);
-      
+
       if (!session) {
         return { status: 'NO_SESSION' };
       }
-      
+
       return {
         status: session.status,
         session,
@@ -49,7 +59,12 @@ export class AttendanceService {
     }
   }
 
-  async checkIn(userId: string, latitude: number, longitude: number, photo: Express.Multer.File) {
+  async checkIn(
+    userId: string,
+    latitude: number,
+    longitude: number,
+    photo: Express.Multer.File,
+  ) {
     // Validate session integrity: user must not have an OPEN session
     const openSession = await this.prisma.attendanceSession.findFirst({
       where: {
@@ -59,11 +74,17 @@ export class AttendanceService {
     });
 
     if (openSession) {
-      throw new BadRequestException('Bạn đang có một phiên làm việc chưa kết thúc. Vui lòng Check-out trước.');
+      throw new BadRequestException(
+        'Bạn đang có một phiên làm việc chưa kết thúc. Vui lòng Check-out trước.',
+      );
     }
 
     // NFR Pattern: Fallback. Upload photo to S3, but if it fails, photoUrl becomes null
-    const photoUrl = await this.storageService.uploadPhoto(photo, userId, 'checkin');
+    const photoUrl = await this.storageService.uploadPhoto(
+      photo,
+      userId,
+      'checkin',
+    );
 
     const result = await this.prisma.$transaction(async (prisma) => {
       // 1. Create record
@@ -100,7 +121,12 @@ export class AttendanceService {
     return result;
   }
 
-  async checkOut(userId: string, latitude: number, longitude: number, photo: Express.Multer.File) {
+  async checkOut(
+    userId: string,
+    latitude: number,
+    longitude: number,
+    photo: Express.Multer.File,
+  ) {
     // Validate session integrity: user MUST have an OPEN session
     const openSession = await this.prisma.attendanceSession.findFirst({
       where: {
@@ -110,10 +136,16 @@ export class AttendanceService {
     });
 
     if (!openSession) {
-      throw new BadRequestException('Bạn chưa Check-in hoặc đã kết thúc ca làm việc.');
+      throw new BadRequestException(
+        'Bạn chưa Check-in hoặc đã kết thúc ca làm việc.',
+      );
     }
 
-    const photoUrl = await this.storageService.uploadPhoto(photo, userId, 'checkout');
+    const photoUrl = await this.storageService.uploadPhoto(
+      photo,
+      userId,
+      'checkout',
+    );
 
     const result = await this.prisma.$transaction(async (prisma) => {
       // 1. Create check-out record
@@ -141,5 +173,79 @@ export class AttendanceService {
     });
 
     return result;
+  }
+
+  async getHistory(
+    userId: string,
+    startDate?: string,
+    endDate?: string,
+    page: number = 1,
+    limit: number = 10,
+  ) {
+    // Coerce to integers to guard against string values from query params
+    const pageNum = Math.max(1, Math.floor(Number(page)));
+    const limitNum = Math.min(100, Math.max(1, Math.floor(Number(limit))));
+    // Validate date range (BR-U4-06)
+    if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+      throw new BadRequestException(
+        'Ngày bắt đầu (startDate) phải nhỏ hơn hoặc bằng ngày kết thúc (endDate).',
+      );
+    }
+
+    // Build where conditions (BR-U4-02: data scoping by userId)
+    const where: any = { userId };
+    if (startDate || endDate) {
+      where.date = {};
+      if (startDate) {
+        where.date.gte = new Date(startDate + 'T00:00:00+07:00');
+      }
+      if (endDate) {
+        where.date.lte = new Date(endDate + 'T23:59:59+07:00');
+      }
+    }
+
+    const skip = (pageNum - 1) * limitNum;
+
+    // Run findMany and count in parallel (NFR: Offset Pagination Pattern)
+    const [sessions, total] = await Promise.all([
+      this.prisma.attendanceSession.findMany({
+        where,
+        orderBy: { date: 'desc' },
+        skip,
+        take: limitNum,
+        include: {
+          checkInRecord: true,
+          checkOutRecord: true,
+        },
+      }),
+      this.prisma.attendanceSession.count({ where }),
+    ]);
+
+    const totalPages = Math.ceil(total / limitNum);
+
+    // Map to DTO
+    const data = sessions.map((session) => ({
+      sessionId: session.id,
+      date: session.date.toISOString().split('T')[0],
+      status: session.status,
+      checkIn: session.checkInRecord
+        ? {
+            timestamp: session.checkInRecord.timestamp.toISOString(),
+            latitude: session.checkInRecord.latitude,
+            longitude: session.checkInRecord.longitude,
+            photoUrl: session.checkInRecord.photoUrl,
+          }
+        : null,
+      checkOut: session.checkOutRecord
+        ? {
+            timestamp: session.checkOutRecord.timestamp.toISOString(),
+            latitude: session.checkOutRecord.latitude,
+            longitude: session.checkOutRecord.longitude,
+            photoUrl: session.checkOutRecord.photoUrl,
+          }
+        : null,
+    }));
+
+    return { data, total, page: pageNum, limit: limitNum, totalPages };
   }
 }

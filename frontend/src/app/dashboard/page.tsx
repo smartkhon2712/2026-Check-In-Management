@@ -9,7 +9,12 @@ import styles from "./dashboard.module.css";
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { user } = useAuthStore();
+  const { user, _hasHydrated } = useAuthStore();
+
+  if (!user && _hasHydrated) {
+    // Let SidebarLayout handle the redirect, but prevent rendering children that require user
+    return <SidebarLayout><></></SidebarLayout>;
+  }
 
   if (!user) return null;
 
