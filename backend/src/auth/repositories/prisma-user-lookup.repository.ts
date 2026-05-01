@@ -22,6 +22,7 @@ export class PrismaUserLookupRepository implements UserLookupRepository {
     return {
       id: user.id,
       username: user.username,
+      fullName: user.full_name || user.username,
       phone: user.phone,
       passwordHash: user.passwordHash,
       role: user.role as UserAuthView["role"],
@@ -38,6 +39,7 @@ export class PrismaUserLookupRepository implements UserLookupRepository {
     return {
       id: user.id,
       username: user.username,
+      fullName: user.full_name || user.username,
       phone: user.phone,
       passwordHash: user.passwordHash,
       role: user.role as UserAuthView["role"],

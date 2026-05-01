@@ -112,10 +112,15 @@ export class UsersService {
   async update(id: string, updateUserDto: UpdateUserDto): Promise<UserEntity> {
     await this.findOne(id); // Check existence
 
+    // Normalize empty string fields that have unique constraints to null
+    const data: UpdateUserDto = { ...updateUserDto };
+    if (data.employee_id === '') data.employee_id = null;
+    if (data.phone === '') data.phone = undefined;
+
     try {
       const user = await this.prisma.user.update({
         where: { id },
-        data: updateUserDto,
+        data,
       });
       return new UserEntity(user);
     } catch (error) {

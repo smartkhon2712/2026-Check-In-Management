@@ -36,7 +36,7 @@ export class AuthService {
       throw new AuthenticationError();
     }
 
-    const pair = await this.tokenService.createTokenPair(user.id, user.username, user.role);
+    const pair = await this.tokenService.createTokenPair(user.id, user.username, user.fullName, user.role);
     await this.refreshSessions.createSession({
       userId: user.id,
       tokenId: pair.refreshTokenId,
@@ -107,6 +107,7 @@ export class AuthService {
     const next = await this.tokenService.createTokenPair(
       payload.userId,
       payload.username,
+      payload.fullName,
       payload.role,
     );
     await this.refreshSessions.rotateSession(payload.tokenId, {

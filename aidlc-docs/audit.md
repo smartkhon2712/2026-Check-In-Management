@@ -730,3 +730,48 @@
 **Context**: CONSTRUCTION - Code Generation (u4-history) Part 2 complete — awaiting user review
 
 ---
+
+## Unit 5 - Construction Phase Start
+
+**Timestamp**: 2026-05-01T09:00:00Z
+**User Input**: "Using AI-DLC, implement Unit U5 theo từng stage"
+**AI Response**: "Started AI-DLC Construction phase for Unit U5 (Quản lý Chấm công Hệ thống - Admin Attendance Management). Loaded rule details, project state, U3/U4 artifacts, and schema. Proceeding through: Functional Design → NFR Requirements → NFR Design → Infrastructure Design → Code Generation."
+**Context**: CONSTRUCTION - Unit 5 start
+
+---
+
+## Unit 5 - Functional Design Complete
+
+**Timestamp**: 2026-05-01T09:01:00Z
+**User Input**: "Using AI-DLC, implement Unit U5 theo từng stage"
+**AI Response**: "Generated all Functional Design artifacts for U5: u5-admin-attendance-functional-design-plan.md, domain-entities.md, business-logic-model.md, business-rules.md, frontend-components.md. Key design decisions: new admin-attendance module, PATCH /admin/attendance/:sessionId with checkin<checkout constraint, audit hook port (NullAdapter by default), PhotoViewerModal + EditTimestampModal frontend."
+**Context**: CONSTRUCTION - Functional Design (u5-admin-attendance) complete
+
+---
+
+## Code Generation — U5 Admin Attendance (Steps 1-13)
+
+**Timestamp**: 2026-05-10T08:00:00Z
+**User Input**: (continuation from prior session — token budget reached)
+**AI Response**: "Created backend: AuditPort interface, NullAuditAdapter, AdminGetAttendanceQueryDto, AdminUpdateAttendanceDto, AdminAttendanceService, AdminAttendanceController, AdminAttendanceModule; updated AppModule; wrote 7 backend unit tests. Created frontend: adminAttendance.ts types, adminAttendance.service.ts, AdminAttendanceFilter.tsx, PhotoViewerModal.tsx, EditTimestampModal.tsx."
+**Context**: CONSTRUCTION - Code Generation (u5-admin-attendance) Steps 1-13
+
+---
+
+## Code Generation — U5 Admin Attendance (Steps 14-20 Complete)
+
+**Timestamp**: 2026-05-10T09:00:00Z
+**User Input**: (session resumed after context compaction)
+**AI Response**: "Completed remaining code generation: AdminAttendanceRow.tsx, AdminAttendanceTable.tsx, PaginationControls.tsx, admin/attendance/page.tsx, SidebarLayout updated with 'Quản lý chấm công' nav item for admin role, frontend tests (5 tests), code summary doc. Updated aidlc-state.md to mark all U5 stages [x] and set current stage to Build and Test."
+**Context**: CONSTRUCTION - Code Generation (u5-admin-attendance) Steps 14-20 complete. All 20 steps done.
+
+---
+
+## Build and Test Stage
+
+**Timestamp**: 2026-05-01T09:30:00Z
+**User Input**: "B — Continue to Next Stage: Proceed to Build and Test"
+**AI Response**: "Executed Build and Test stage for all units U1-U5. Updated build-instructions.md, unit-test-instructions.md, integration-test-instructions.md (6 integration scenarios), and build-and-test-summary.md. ~38 backend unit tests + ~16 frontend unit tests documented. Updated aidlc-state.md to mark Build and Test as complete."
+**Context**: CONSTRUCTION - Build and Test complete. Ready for Operations phase.
+
+---

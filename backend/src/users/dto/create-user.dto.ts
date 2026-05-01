@@ -1,4 +1,10 @@
-import { IsNotEmpty, IsOptional, IsString, Length, Matches } from 'class-validator';
+import {
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Length,
+  Matches,
+} from 'class-validator';
 
 export class CreateUserDto {
   @IsString()
@@ -16,13 +22,14 @@ export class CreateUserDto {
 
   @IsString()
   @IsOptional()
-  employee_id?: string;
+  employee_id?: string | null;
 
   @IsString()
   @IsNotEmpty()
   @Length(8, 50)
   @Matches(/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/, {
-    message: 'Password must contain at least one uppercase letter, one lowercase letter, and one number',
+    message:
+      'Password must contain at least one uppercase letter, one lowercase letter, and one number',
   })
   password: string;
 }

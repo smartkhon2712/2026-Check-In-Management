@@ -47,10 +47,13 @@ export default function AttendancePage() {
         const data = await attendanceService.getStatus();
         setStatus(data);
       } catch (err: any) {
-        setSubmitError(
-          'Lỗi lấy trạng thái điểm danh: ' +
-            (err.response?.data?.message || err.message),
-        );
+        if (err.response?.status !== 401) {
+          toast.error(
+            err.response?.data?.message ||
+              'Lỗi khi tải trạng thái điểm danh. Vui lòng thử lại.',
+            { id: 'attendance-status-error' },
+          );
+        }
       } finally {
         setLoading(false);
       }
@@ -133,7 +136,9 @@ export default function AttendancePage() {
             <CardTitle className="text-xl">Trạng thái hiện tại</CardTitle>
             <CardDescription className="text-slate-500">
               {isSessionOpen
-                ? 'Bạn đang trong ca làm việc.'
+                ? (new Date(status.session!.date).toDateString() === new Date().toDateString()
+                  ? 'Bạn đang trong ca làm việc hôm nay.'
+                  : 'Bạn có một phiên làm việc chưa kết thúc từ ngày trước. Vui lòng Check-out để hoàn tất.')
                 : isSessionCompleted
                   ? 'Bạn đã kết thúc ca làm việc trước đó. Bạn có thể bắt đầu ca mới.'
                   : 'Bạn chưa bắt đầu ca làm việc.'}

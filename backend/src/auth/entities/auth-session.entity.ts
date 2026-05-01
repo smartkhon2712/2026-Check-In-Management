@@ -12,6 +12,7 @@ export interface AuthSession {
 export interface UserAuthView {
   id: string;
   username: string;
+  fullName: string;
   phone: string;
   passwordHash: string;
   role: Role;

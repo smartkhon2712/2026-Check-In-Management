@@ -3,6 +3,20 @@ import { PrismaService } from '../prisma/prisma.service';
 import { StorageService } from '../common/services/storage.service';
 import { startOfDay, endOfDay } from 'date-fns'; // We need date-fns
 
+/** Format a Date to YYYY-MM-DD in UTC+7 (Vietnam timezone) */
+function toVNDateString(date: Date): string {
+  const vn = new Date(date.getTime() + 7 * 60 * 60 * 1000);
+  return vn.toISOString().slice(0, 10);
+}
+
+/** Get midnight UTC+7 of today as a Date object */
+function todayVN(): Date {
+  const now = new Date();
+  const vn = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+  const dateStr = vn.toISOString().slice(0, 10); // YYYY-MM-DD
+  return new Date(dateStr + 'T00:00:00+07:00');
+}
+
 @Injectable()
 export class AttendanceService {
   constructor(
@@ -25,24 +39,38 @@ export class AttendanceService {
       !!this.prisma,
     );
     try {
-      const today = new Date();
-      // Get the most recent session for today
-      const session = await this.prisma.attendanceSession.findFirst({
+      // 1. First, check if there is ANY open session (regardless of date)
+      let session = await this.prisma.attendanceSession.findFirst({
         where: {
           userId,
-          date: {
-            gte: startOfDay(today),
-            lte: endOfDay(today),
-          },
-        },
-        orderBy: {
-          date: 'desc',
+          status: 'OPEN',
         },
         include: {
           checkInRecord: true,
           checkOutRecord: true,
         },
       });
+
+      // 2. If no open session, look for the most recent session of today
+      if (!session) {
+        const today = new Date();
+        session = await this.prisma.attendanceSession.findFirst({
+          where: {
+            userId,
+            date: {
+              gte: startOfDay(today),
+              lte: endOfDay(today),
+            },
+          },
+          orderBy: {
+            date: 'desc',
+          },
+          include: {
+            checkInRecord: true,
+            checkOutRecord: true,
+          },
+        });
+      }
       console.log('Prisma query success. Session found:', !!session);
 
       if (!session) {
@@ -99,12 +127,11 @@ export class AttendanceService {
       });
 
       // 2. Create session
-      const today = new Date();
       const session = await prisma.attendanceSession.create({
         data: {
           userId,
           checkInRecordId: checkInRecord.id,
-          date: today,
+          date: todayVN(),
           status: 'OPEN',
         },
       });
@@ -226,7 +253,7 @@ export class AttendanceService {
     // Map to DTO
     const data = sessions.map((session) => ({
       sessionId: session.id,
-      date: session.date.toISOString().split('T')[0],
+      date: toVNDateString(session.date),
       status: session.status,
       checkIn: session.checkInRecord
         ? {

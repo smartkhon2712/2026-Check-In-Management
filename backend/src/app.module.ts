@@ -3,6 +3,7 @@ import { AuthModule } from './auth/auth.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { UsersModule } from './users/users.module';
 import { AttendanceModule } from './attendance/attendance.module';
+import { AdminAttendanceModule } from './admin-attendance/admin-attendance.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis';
 
@@ -12,6 +13,7 @@ import { ThrottlerStorageRedisService } from '@nest-lab/throttler-storage-redis'
     AuthModule,
     UsersModule,
     AttendanceModule,
+    AdminAttendanceModule,
     ThrottlerModule.forRoot({
       throttlers: [
         {

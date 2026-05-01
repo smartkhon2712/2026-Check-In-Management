@@ -48,7 +48,10 @@ export const useAuthStore = create<AuthState>()(
           try {
             const base64Url = result.accessToken.split('.')[1];
             const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            decoded = JSON.parse(window.atob(base64));
+            const jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            decoded = JSON.parse(jsonPayload);
           } catch (e) {
             console.error("Failed to decode JWT", e);
           }

@@ -7,12 +7,14 @@ export interface RefreshTokenPayload {
   tokenId: string;
   userId: string;
   username: string;
+  fullName: string;
   role: Role;
 }
 
 export interface AccessTokenPayload {
   userId: string;
   username: string;
+  fullName: string;
   role: Role;
 }
 
@@ -28,12 +30,13 @@ export class TokenService {
   async createTokenPair(
     userId: string,
     username: string,
+    fullName: string,
     role: Role,
   ): Promise<TokenPairResponseDto & { refreshTokenId: string }> {
     const refreshTokenId = randomUUID();
 
-    const accessTokenPayload: AccessTokenPayload = { userId, username, role };
-    const refreshTokenPayload: RefreshTokenPayload = { tokenId: refreshTokenId, userId, username, role };
+    const accessTokenPayload: AccessTokenPayload = { userId, username, fullName, role };
+    const refreshTokenPayload: RefreshTokenPayload = { tokenId: refreshTokenId, userId, username, fullName, role };
 
     const [accessToken, refreshToken] = await Promise.all([
       this.jwtService.signAsync(accessTokenPayload, {
@@ -62,7 +65,7 @@ export class TokenService {
       });
       const role = this.parseRole(payload.role);
       if (!role) return null;
-      return { userId: payload.userId, username: payload.username, role };
+      return { userId: payload.userId, username: payload.username, fullName: payload.fullName, role };
     } catch (e) {
       return null;
     }
@@ -75,7 +78,7 @@ export class TokenService {
       });
       const role = this.parseRole(payload.role);
       if (!role) return null;
-      return { tokenId: payload.tokenId, userId: payload.userId, username: payload.username, role };
+      return { tokenId: payload.tokenId, userId: payload.userId, username: payload.username, fullName: payload.fullName, role };
     } catch (e) {
       return null;
     }

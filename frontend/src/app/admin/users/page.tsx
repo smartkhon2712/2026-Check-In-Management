@@ -40,7 +40,7 @@ const userSchema = z.object({
 type UserFormData = z.infer<typeof userSchema>;
 
 export default function UsersPage() {
-  const { data, loading, error, fetchUsers, createUser } = useUsers();
+  const { data, loading, fetchUsers, createUser } = useUsers();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
 
@@ -236,13 +236,6 @@ export default function UsersPage() {
               )}
             </div>
           </div>
-
-          {error && (
-            <div className="bg-red-50 text-red-600 p-4 rounded-xl border border-red-100 mb-6 flex items-center gap-3">
-              <AlertCircle className="w-5 h-5" />
-              {error}
-            </div>
-          )}
 
           {/* Table */}
           <div className={styles.tableWrapper}>

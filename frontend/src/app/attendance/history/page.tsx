@@ -12,14 +12,13 @@ import { AttendanceHistoryItem as HistoryItemComponent } from '@/components/atte
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, ClipboardList } from 'lucide-react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
+import { toast } from 'sonner';
 
 const DEFAULT_LIMIT = 10;
 
 export default function AttendanceHistoryPage() {
   const [sessions, setSessions] = useState<AttendanceHistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [startDate, setStartDate] = useState('');
@@ -28,7 +27,6 @@ export default function AttendanceHistoryPage() {
   const fetchHistory = useCallback(
     async (page: number, start: string, end: string) => {
       setLoading(true);
-      setError(null);
       try {
         const params: AttendanceHistoryParams = {
           page,
@@ -41,10 +39,13 @@ export default function AttendanceHistoryPage() {
         setSessions(result.data);
         setTotalPages(result.totalPages);
       } catch (err: any) {
-        setError(
-          err.response?.data?.message ||
-            'Lỗi khi tải lịch sử chấm công. Vui lòng thử lại.',
-        );
+        if (err.response?.status !== 401) {
+          toast.error(
+            err.response?.data?.message ||
+              'Lỗi khi tải lịch sử chấm công. Vui lòng thử lại.',
+            { id: 'history-fetch-error' },
+          );
+        }
       } finally {
         setLoading(false);
       }
@@ -87,13 +88,6 @@ export default function AttendanceHistoryPage() {
               endDate={endDate}
               onFilter={handleFilter}
             />
-
-            {/* Error */}
-            {error && (
-              <Alert variant="destructive" data-testid="history-error">
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
 
             {/* Loading */}
             {loading ? (
